@@ -90,32 +90,50 @@ section.dark .cap, section.deep .cap { color: #F1D9D6; }
 </style></head><body>
 <div id="stage">
 <section id="cover" data-transition="fade" style="padding:0">
-<div style="position:absolute; left:1120px; top:0; width:800px; height:1080px; background:#710D17; border-radius:420px 0 0 0"></div>
-<div style="position:absolute; left:1300px; top:0; width:620px; height:1080px; background:#3A0A10; border-radius:520px 0 0 0; opacity:0.55"></div>
-<img src="logo.png" alt="Logo UNICAH" style="position:absolute; left:128px; top:96px; width:300px; height:172px; object-fit:contain">
-<p class="eyebrow in" style="--i:1; position:absolute; left:128px; top:330px; width:980px">SEGURIDAD INFORMÁTICA IF-360 · CASO 2</p>
-<h1 class="in" style="--i:2; position:absolute; left:128px; top:384px; width:1000px; font-size:88px; font-weight:700; color:#710D17; margin:0; line-height:1.05">Modelo integral de ciberseguridad para BAC</h1>
-<p class="in" style="--i:3; position:absolute; left:128px; top:700px; width:960px; margin:0; font-size:34px; color:#5C4A4D; line-height:1.3">Cómo un banco con 15 sucursales detiene el fraude, protege sus datos y responde a tiempo.</p>
-<p class="in" style="--i:4; position:absolute; left:128px; top:880px; width:960px; margin:0; font-size:26px; color:#2B1215; line-height:1.45"><b>Grupo 2</b> · Docente Luis Palma · UNICAH<br>2 de diciembre de 2026</p>
-<aside>Presentación del modelo de ciberseguridad para BAC (caso 2). Objetivo: mostrar el flujo completo, del problema a la implementación, en unos 12 minutos.</aside>
+<img src="edificio.jpg" alt="Edificio corporativo de vidrio al atardecer" style="position:absolute; left:1180px; top:0; width:740px; height:1080px; object-fit:cover; border-radius:420px 0 0 0">
+<div style="position:absolute; left:1180px; top:0; width:740px; height:1080px; background:#710D17; opacity:0.38; border-radius:420px 0 0 0"></div>
+<img src="logo.png" alt="Logo de UNICAH" style="position:absolute; left:128px; top:72px; width:240px; height:138px; object-fit:contain">
+<div style="position:absolute; left:420px; top:84px; width:300px; height:114px; background:#FFFBF7; border-radius:14px; border:2px solid #EBD3D5"></div>
+<img src="logo_bac.jpg" alt="Logo de BAC" style="position:absolute; left:440px; top:96px; width:260px; height:92px; object-fit:contain">
+<p class="eyebrow in" style="--i:1; position:absolute; left:128px; top:270px; width:1000px">SEGURIDAD INFORMÁTICA IF-360 · CASO 2</p>
+<h1 class="in" style="--i:2; position:absolute; left:128px; top:322px; width:1000px; font-size:82px; font-weight:700; color:#710D17; margin:0; line-height:1.05">Modelo integral de ciberseguridad para BAC</h1>
+<p class="in" style="--i:3; position:absolute; left:128px; top:520px; width:980px; margin:0; font-size:30px; color:#5C4A4D; line-height:1.3">Cómo un banco con 15 sucursales detiene el fraude, protege sus datos y responde a tiempo.</p>
+<p class="eyebrow in" style="--i:4; position:absolute; left:128px; top:660px; width:600px">INTEGRANTES</p>
+<p class="in" style="--i:4; position:absolute; left:128px; top:708px; width:480px; margin:0; font-size:30px; color:#2B1215; line-height:1.5">Fernando José Barahona<br>Fernando Medina<br>Allan Lanza</p>
+<p class="in" style="--i:5; position:absolute; left:600px; top:708px; width:520px; margin:0; font-size:30px; color:#2B1215; line-height:1.5">Luis Fabricio Ávila<br>Eduin Gutiérrez<br>Jesús Flores</p>
+<p class="in" style="--i:6; position:absolute; left:128px; top:910px; width:1000px; margin:0; font-size:26px; color:#5C4A4D; line-height:1.4">Docente: Luis Palma · Sección 1101 · 2 de diciembre de 2026</p>
+<aside>Presentación del modelo de ciberseguridad para BAC (caso 2). Integrantes del Grupo 2. Duración prevista: 30 minutos. Foto de portada: Unsplash. Logo de BAC: Wikimedia Commons (marca de su titular).</aside>
 </section>
 
-<section id="problema" data-transition="fade">
-<p class="eyebrow">EL PROBLEMA</p>
-<h2>El fraude digital ya es parte del día a día</h2>
-<div class="host" style="height:560px; margin-top:40px">
-<div style="position:absolute; left:0; top:40px; width:520px; height:440px; background:#FFFBF7; border-radius:20px; border:3px solid #710D17" class="in"></div>
-<p class="big in" style="--i:1; position:absolute; left:20px; top:110px; width:480px; font-size:96px; text-align:center">23.7 %</p>
-<p class="cap in" style="--i:1; position:absolute; left:40px; top:270px; width:440px">de las personas con cuenta recibió un intento de fraude en un año</p>
-<div style="position:absolute; left:572px; top:40px; width:520px; height:440px; background:#FFFBF7; border-radius:20px; border:3px solid #710D17" class="in"></div>
-<p class="big in" style="--i:3; position:absolute; left:592px; top:110px; width:480px; font-size:96px; text-align:center">× 5</p>
-<p class="cap in" style="--i:3; position:absolute; left:612px; top:270px; width:440px">más reclamos por phishing en los bancos: de 297 en 2022 a 1,435 en 2024</p>
-<div style="position:absolute; left:1144px; top:40px; width:520px; height:440px; background:#710D17; border-radius:20px" class="in"></div>
-<p class="big in" style="--i:5; position:absolute; left:1164px; top:110px; width:480px; font-size:92px; color:#FBEFEA; text-align:center">USD 6.3 M</p>
-<p class="cap in" style="--i:5; position:absolute; left:1184px; top:270px; width:440px; color:#F1D9D6">cuesta en promedio una filtración de datos en el sector financiero</p>
-</div>
-<p class="src">Fuentes: CNBS e INE (2025); CNBS (2026); IBM (2026).</p>
-<aside>Tres cifras bastan para entender el problema: casi una de cada cuatro personas con cuenta recibió un intento de fraude, los reclamos por phishing se multiplicaron casi por cinco y una filtración en finanzas cuesta USD 6.3 millones en promedio.</aside>
+<section id="objetivo" data-transition="fade" style="padding:0">
+<img src="app_movil.jpg" alt="Manos con un teléfono usando una aplicación bancaria" style="position:absolute; left:1200px; top:0; width:720px; height:1080px; object-fit:cover">
+<div style="position:absolute; left:1200px; top:0; width:720px; height:1080px; background:#710D17; opacity:0.30"></div>
+<p class="eyebrow" style="position:absolute; left:128px; top:112px; width:1000px">LA PREGUNTA</p>
+<h2 style="position:absolute; left:128px; top:160px; width:1000px">¿Qué modelo necesita BAC?</h2>
+<p class="in" style="--i:1; position:absolute; left:128px; top:300px; width:980px; margin:0; font-size:36px; line-height:1.35; color:#2B1215">Un banco con banca en línea, app móvil, tarjetas y 15 sucursales ya reporta fraude, phishing, accesos indebidos, filtraciones y servidores vulnerables.</p>
+<div class="node w" style="--i:3; left:128px; top:560px; width:460px; height:120px"><p>Reducir fraude y phishing</p></div>
+<div class="node w" style="--i:4; left:640px; top:560px; width:460px; height:120px"><p>Impedir accesos indebidos</p></div>
+<div class="node" style="--i:5; left:128px; top:716px; width:460px; height:120px"><p>Proteger datos y servidores</p></div>
+<div class="node t" style="--i:6; left:640px; top:716px; width:460px; height:120px"><p>Cumplir a la CNBS y ISO/IEC</p></div>
+<aside>Pregunta de investigación: qué modelo necesita BAC para reducir el fraude electrónico y el phishing, impedir los accesos indebidos, proteger su información financiera y corregir las vulnerabilidades de sus servidores, cumpliendo la normativa de la CNBS y los estándares internacionales. Foto: Unsplash.</aside>
+</section>
+
+<section id="problema" data-transition="fade" style="padding:0">
+<img src="banca_movil.jpg" alt="Persona usando una aplicación de banca móvil en su teléfono" style="position:absolute; left:0; top:0; width:640px; height:1080px; object-fit:cover">
+<div style="position:absolute; left:0; top:0; width:640px; height:1080px; background:#710D17; opacity:0.30"></div>
+<p class="eyebrow" style="position:absolute; left:720px; top:112px; width:1000px">EL PROBLEMA</p>
+<h2 style="position:absolute; left:720px; top:160px; width:1072px; font-size:58px">El fraude digital ya es parte del día a día</h2>
+<div style="position:absolute; left:720px; top:330px; width:1072px; height:200px; background:#FFFBF7; border-radius:20px; border:3px solid #710D17" class="in"></div>
+<p class="big in" style="--i:1; position:absolute; left:750px; top:380px; width:420px; font-size:96px">23.7 %</p>
+<p class="cap in" style="--i:1; position:absolute; left:1190px; top:372px; width:570px">de las personas con cuenta recibió un intento de fraude en un año</p>
+<div style="position:absolute; left:720px; top:560px; width:1072px; height:200px; background:#FFFBF7; border-radius:20px; border:3px solid #710D17" class="in"></div>
+<p class="big in" style="--i:3; position:absolute; left:750px; top:610px; width:420px; font-size:96px">× 5</p>
+<p class="cap in" style="--i:3; position:absolute; left:1190px; top:602px; width:570px">más reclamos por phishing en los bancos: de 297 en 2022 a 1,435 en 2024</p>
+<div style="position:absolute; left:720px; top:790px; width:1072px; height:200px; background:#710D17; border-radius:20px" class="in"></div>
+<p class="big in" style="--i:5; position:absolute; left:750px; top:840px; width:420px; font-size:76px; color:#FBEFEA">USD 6.3 M</p>
+<p class="cap in" style="--i:5; position:absolute; left:1190px; top:832px; width:570px; color:#F1D9D6">cuesta en promedio una filtración de datos en el sector financiero</p>
+<p class="src" style="left:720px; bottom:40px; width:1072px; font-size:22px">Fuentes: CNBS e INE (2025); CNBS (2026); IBM (2026). Foto: Unsplash.</p>
+<aside>Tres cifras bastan para entender el problema: casi una de cada cuatro personas con cuenta recibió un intento de fraude, los reclamos por phishing se multiplicaron casi por cinco y una filtración en finanzas cuesta USD 6.3 millones en promedio. Foto: Unsplash.</aside>
 </section>
 
 <section id="causas" data-transition="fade">
@@ -150,6 +168,154 @@ section.dark .cap, section.deep .cap { color: #F1D9D6; }
 <div class="node r" style="--i:9; left:1240px; top:450px; width:420px; height:110px"><p>Pérdida de confianza</p></div>
 </div>
 <aside>Los cinco problemas del caso no son aislados: comparten causas. Por eso el modelo no ataca cada problema por separado, sino las causas.</aside>
+</section>
+
+<section id="investigacion" data-transition="fade">
+<p class="eyebrow">LA INVESTIGACIÓN</p>
+<h2>25 artículos de Scopus, un proceso</h2>
+<!-- nodos y60 h150 w292 en x 0,343,686,1029,1372 ; etiquetas y225 -->
+<div class="host" style="height:600px">
+<svg class="layer" width="1664" height="600" viewBox="0 0 1664 600" aria-label="Del primer rastreo en seis temas a 25 artículos, 12 con texto completo y 13 con resumen oficial" style="--d:1000ms">
+<defs><marker id="in1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#710D17" stroke="none"/></marker></defs>
+<path d="M296 135 H339" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#in1)"/>
+<path d="M639 135 H682" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#in1)"/>
+<path d="M982 135 H1025" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#in1)"/>
+<path d="M1325 135 H1368" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#in1)"/>
+<circle cx="146" cy="135" r="11" fill="#C8963E"><animateMotion dur="5s" repeatCount="indefinite" path="M0 0 H1372"/></circle>
+</svg>
+<div class="node" style="--i:1; left:0; top:60px; width:292px; height:150px"><p>6 grupos de temas<br>en Scopus</p></div>
+<div class="node" style="--i:2; left:343px; top:60px; width:292px; height:150px"><p>19 artículos<br>escogidos</p></div>
+<div class="node" style="--i:3; left:686px; top:60px; width:292px; height:150px"><p>+ 6 para los<br>puntos sin apoyo</p></div>
+<div class="node w" style="--i:4; left:1029px; top:60px; width:292px; height:150px"><p>25 artículos<br>2021 a 2026</p></div>
+<div class="node t" style="--i:5; left:1372px; top:60px; width:292px; height:150px"><p>12 con texto<br>completo</p></div>
+<p class="lbl c" style="--i:6; left:0; top:226px; width:292px; font-size:24px">27 de noviembre de 2026</p>
+<p class="lbl c" style="--i:6; left:343px; top:226px; width:292px; font-size:24px">sector bancario y puntos del caso</p>
+<p class="lbl c" style="--i:6; left:686px; top:226px; width:292px; font-size:24px">28 de noviembre: certificados, centro de datos, red, destrucción</p>
+<p class="lbl c" style="--i:6; left:1029px; top:226px; width:292px; font-size:24px">más del doble del mínimo de 10</p>
+<p class="lbl c" style="--i:6; left:1372px; top:226px; width:292px; font-size:24px">13 por resumen oficial</p>
+<p class="lbl b" style="--i:8; left:0; top:380px; width:1664px">Criterios de selección</p>
+<div class="node g" style="--i:9; left:0; top:430px; width:528px; height:130px"><p>Años 2021 a 2026, artículo o congreso, en inglés o español</p></div>
+<div class="node g" style="--i:10; left:568px; top:430px; width:528px; height:130px"><p>Trata banca o un problema del banco</p></div>
+<div class="node g" style="--i:11; left:1136px; top:430px; width:528px; height:130px"><p>Aporta al menos a uno de los 12 puntos del caso</p></div>
+</div>
+<p class="src">Texto completo solo por vías legales: editorial, acceso UNICAH y Unpaywall.</p>
+<aside>La búsqueda se hizo en Scopus con la cuenta institucional de la UNICAH. En la primera etapa se rastrearon seis grupos de temas y se escogieron 19 artículos. En la segunda se buscaron seis más para los puntos que quedaron sin apoyo: certificados, centro de datos, segregación, red entre sucursales, vulnerabilidades y destrucción de datos. Total 25, más del doble del mínimo de diez. De 12 se leyó el texto completo; de 13 solo el resumen oficial, y por eso no hay citas textuales de esos.</aside>
+</section>
+
+<section id="ciencia" data-transition="fade">
+<p class="eyebrow">QUÉ DICE LA CIENCIA</p>
+<h2>Cinco hallazgos que sostienen el modelo</h2>
+<div class="host" style="height:620px; margin-top:30px">
+<div style="position:absolute; left:0; top:20px; width:312px; height:440px; background:#FFFBF7; border-radius:20px; border:3px solid #710D17" class="in"></div>
+<p class="big in" style="--i:1; position:absolute; left:16px; top:50px; width:280px; font-size:68px; text-align:center">99.2 %</p>
+<p class="cap in" style="--i:1; position:absolute; left:24px; top:160px; width:264px; font-size:26px">de exactitud al detectar sitios falsos de phishing</p>
+<p class="lbl b in" style="--i:1; position:absolute; left:24px; top:360px; width:264px; font-size:24px">Bahaghighat et al. (2023)</p>
+<div style="position:absolute; left:338px; top:20px; width:312px; height:440px; background:#FFFBF7; border-radius:20px; border:3px solid #710D17" class="in"></div>
+<p class="big in" style="--i:2; position:absolute; left:354px; top:50px; width:280px; font-size:68px; text-align:center">71.5 %</p>
+<p class="cap in" style="--i:2; position:absolute; left:362px; top:160px; width:264px; font-size:26px">menos empleados abrieron el correo de phishing tras capacitarse</p>
+<p class="lbl b in" style="--i:2; position:absolute; left:362px; top:360px; width:264px; font-size:24px">Daengsi et al. (2022)</p>
+<div style="position:absolute; left:676px; top:20px; width:312px; height:440px; background:#FFFBF7; border-radius:20px; border:3px solid #710D17" class="in"></div>
+<p class="big in" style="--i:3; position:absolute; left:692px; top:50px; width:280px; font-size:68px; text-align:center">&lt; 5 %</p>
+<p class="cap in" style="--i:3; position:absolute; left:700px; top:160px; width:264px; font-size:26px">de latencia extra por criptografía poscuántica en servidores</p>
+<p class="lbl b in" style="--i:3; position:absolute; left:700px; top:360px; width:264px; font-size:24px">Abbasi et al. (2025)</p>
+<div style="position:absolute; left:1014px; top:20px; width:312px; height:440px; background:#FFFBF7; border-radius:20px; border:3px solid #710D17" class="in"></div>
+<p class="big in" style="--i:4; position:absolute; left:1030px; top:50px; width:280px; font-size:68px; text-align:center">2 a 7 s</p>
+<p class="cap in" style="--i:4; position:absolute; left:1038px; top:160px; width:264px; font-size:26px">para detectar ataques con SIEM y señuelos en un banco real</p>
+<p class="lbl b in" style="--i:4; position:absolute; left:1038px; top:360px; width:264px; font-size:24px">Saputra et al. (2025)</p>
+<div style="position:absolute; left:1352px; top:20px; width:312px; height:440px; background:#710D17; border-radius:20px" class="in"></div>
+<p class="big in" style="--i:5; position:absolute; left:1368px; top:50px; width:280px; font-size:68px; text-align:center; color:#FBEFEA">58.93 %</p>
+<p class="cap in" style="--i:5; position:absolute; left:1376px; top:160px; width:264px; font-size:26px; color:#F1D9D6">menos latencia para borrar con seguridad un disco SSD</p>
+<p class="lbl b in" style="--i:5; position:absolute; left:1376px; top:360px; width:264px; font-size:24px; color:#E8C98A">Cui et al. (2022)</p>
+<p class="lbl b in" style="--i:7; position:absolute; left:0; top:520px; width:1664px; font-size:32px">La tecnología reduce el riesgo, pero la decisión final la sigue tomando una persona.</p>
+</div>
+<aside>Cinco de los 25 artículos, uno por tema: phishing (aprendizaje automático), factor humano (capacitación), criptografía poscuántica, monitoreo en un banco real y borrado seguro. La conclusión común es que ningún filtro técnico basta: la tecnología baja el número de ataques, pero un cliente o un empleado toma la decisión final. Las cifras del 99.2 % y del 71.5 % son de pruebas controladas; el 2 a 7 segundos fue en ataques simulados.</aside>
+</section>
+
+<section id="brechas" data-transition="fade">
+<p class="eyebrow">LO QUE FALTA</p>
+<h2>Cuatro vacíos que este proyecto cubre</h2>
+<!-- vacíos 0,y0/150/300/450 w700 h100 ; aporte 1000,190,664,160 -->
+<div class="host" style="height:620px">
+<svg class="layer" width="1664" height="620" viewBox="0 0 1664 620" aria-label="Cuatro vacíos de la literatura que el proyecto reúne en un solo modelo" style="--d:1100ms">
+<defs><marker id="br1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#710D17" stroke="none"/></marker></defs>
+<path d="M704 50 H850 V270 H996" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#br1)"/>
+<path d="M704 200 H800 V270 H996" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#br1)"/>
+<path d="M704 350 H800 V270 H996" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#br1)"/>
+<path d="M704 500 H850 V270 H996" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#br1)"/>
+<circle cx="704" cy="50" r="10" fill="#C8963E"><animateMotion dur="3.4s" repeatCount="indefinite" path="M0 0 H146 V220 H146 H292"/></circle>
+<circle cx="704" cy="200" r="10" fill="#C8963E"><animateMotion dur="3.4s" begin="0.8s" repeatCount="indefinite" path="M0 0 H96 V70 H292"/></circle>
+<circle cx="704" cy="350" r="10" fill="#C8963E"><animateMotion dur="3.4s" begin="1.6s" repeatCount="indefinite" path="M0 0 H96 V-80 H292"/></circle>
+<circle cx="704" cy="500" r="10" fill="#C8963E"><animateMotion dur="3.4s" begin="2.4s" repeatCount="indefinite" path="M0 0 H146 V-230 H292"/></circle>
+</svg>
+<div class="node" style="--i:1; left:0; top:0; width:700px; height:100px"><p>Ningún estudio trata Honduras ni Centroamérica</p></div>
+<div class="node" style="--i:2; left:0; top:150px; width:700px; height:100px"><p>Ninguno considera las reglas de la CNBS</p></div>
+<div class="node" style="--i:3; left:0; top:300px; width:700px; height:100px"><p>Cada uno resuelve solo una parte</p></div>
+<div class="node" style="--i:4; left:0; top:450px; width:700px; height:100px"><p>Casi todos son prototipos o simulaciones</p></div>
+<div class="node w" style="--i:6; left:1000px; top:180px; width:664px; height:180px"><p>Un modelo único para un banco hondureño, con la ley y las normas de la CNBS</p></div>
+<p class="lbl c" style="--i:8; left:1000px; top:400px; width:664px; font-size:26px">Limitación declarada: no se probó en operación</p>
+</div>
+<aside>De los 25 artículos, ninguno estudia Honduras; los casos prácticos vienen de Tailandia, Israel, Malasia, Indonesia y el Reino Unido, y de Latinoamérica solo Ecuador y Perú. Todos se apoyan en NIST o ISO, pero ninguno considera el doble factor obligatorio, la prohibición de enlaces o el aviso en 2 horas de la CNBS. Cada uno resuelve una parte y muchos son prototipos. El aporte es unir lo que la literatura probó en un solo modelo adaptado a la ley hondureña.</aside>
+</section>
+
+<section id="legal" data-transition="fade">
+<p class="eyebrow">EL MARCO LEGAL</p>
+<h2>La CNBS fue endureciendo las reglas</h2>
+<!-- riel y130 ; hitos en x 190,618,1046,1474 ; tarjetas y230 h240 w380 en x 0,428,856,1284 ; base y520 -->
+<div class="host" style="height:620px">
+<svg class="layer" width="1664" height="620" viewBox="0 0 1664 620" aria-label="Línea de tiempo de 2023 a 2026 con las cuatro normas que endurecieron la seguridad bancaria" style="--d:600ms">
+<path d="M0 130 H1664" fill="none" stroke="#2B1215" stroke-width="6"/>
+<path d="M0 130 H1664" fill="none" stroke="#710D17" stroke-width="6" stroke-dasharray="1664" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="1664" to="0" dur="2.4s" begin="0.4s"/></path>
+<circle cx="190" cy="130" r="22" fill="#710D17"/>
+<circle cx="618" cy="130" r="22" fill="#710D17"/>
+<circle cx="1046" cy="130" r="22" fill="#710D17"/>
+<circle cx="1474" cy="130" r="22" fill="#710D17"/>
+</svg>
+<p class="lbl b c" style="--i:1; left:0; top:40px; width:380px; font-size:32px">Mayo 2023</p>
+<p class="lbl b c" style="--i:2; left:428px; top:40px; width:380px; font-size:32px">Jul. y nov. 2024</p>
+<p class="lbl b c" style="--i:3; left:856px; top:40px; width:380px; font-size:32px">31 mar. 2025</p>
+<p class="lbl b c" style="--i:4; left:1284px; top:40px; width:380px; font-size:32px">Mayo 2026</p>
+<div class="node w" style="--i:2; left:0; top:230px; width:380px; height:250px"><p>Circular 008/2023<br>doble factor obligatorio, sin enlaces, y el banco responde por el 100 %</p></div>
+<div class="node" style="--i:3; left:428px; top:230px; width:380px; height:250px"><p>Circulares 018 y 026/2024<br>aviso al cliente en tiempo real de cada operación</p></div>
+<div class="node" style="--i:4; left:856px; top:230px; width:380px; height:250px"><p>Vence el plazo<br>para adecuar los sistemas a las alertas</p></div>
+<div class="node w" style="--i:5; left:1284px; top:230px; width:380px; height:250px"><p>Decreto 84-2026<br>revelar datos personales: 4 a 6 años de prisión</p></div>
+<div class="node g" style="--i:7; left:0; top:520px; width:1664px; height:90px"><p>Base permanente: Constitución (hábeas data) · Ley del Sistema Financiero, art. 34 · Código Penal</p></div>
+</div>
+<aside>La regulación fue subiendo la exigencia. En 2023 la CNBS obligó al doble factor, prohibió los enlaces por correo o SMS y estableció que el banco responde por el 100 % si no aplicó los lineamientos. En 2024 exigió avisar al cliente en tiempo real de cada operación con tarjeta y de los cambios de PIN, teléfono o correo; el plazo venció el 31 de marzo de 2025. En 2026 se reformó el artículo 272 del Código Penal. Hay dos vacíos: Honduras no tiene ley especial de delitos informáticos ni de protección de datos personales. Fuentes: CNBS (2023, 2024a, 2024b); Congreso Nacional de Honduras (2004, 2019, 2026).</aside>
+</section>
+
+<section id="delitos" data-transition="fade">
+<p class="eyebrow">LOS DELITOS</p>
+<h2>Cada ataque tiene su delito y su pena</h2>
+<!-- cabeceras y0 ; filas y50,150,250,350,450 h80 ; izq x0 w700 ; der x960 w704 -->
+<div class="host" style="height:620px">
+<svg class="layer" width="1664" height="620" viewBox="0 0 1664 620" aria-label="Cinco ataques con el artículo del Código Penal hondureño y su pena" style="--d:1000ms">
+<defs><marker id="de1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#710D17" stroke="none"/></marker></defs>
+<path d="M704 90 H956" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#de1)"/>
+<path d="M704 190 H956" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#de1)"/>
+<path d="M704 290 H956" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#de1)"/>
+<path d="M704 390 H956" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#de1)"/>
+<path d="M704 490 H956" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#de1)"/>
+<circle cx="704" cy="90" r="9" fill="#C8963E"><animateMotion dur="2.6s" repeatCount="indefinite" path="M0 0 H252"/></circle>
+<circle cx="704" cy="190" r="9" fill="#C8963E"><animateMotion dur="2.6s" begin="0.5s" repeatCount="indefinite" path="M0 0 H252"/></circle>
+<circle cx="704" cy="290" r="9" fill="#C8963E"><animateMotion dur="2.6s" begin="1s" repeatCount="indefinite" path="M0 0 H252"/></circle>
+<circle cx="704" cy="390" r="9" fill="#C8963E"><animateMotion dur="2.6s" begin="1.5s" repeatCount="indefinite" path="M0 0 H252"/></circle>
+<circle cx="704" cy="490" r="9" fill="#C8963E"><animateMotion dur="2.6s" begin="2s" repeatCount="indefinite" path="M0 0 H252"/></circle>
+</svg>
+<p class="lbl b" style="--i:0; left:0; top:0; width:700px; font-size:24px">LO QUE HACE EL ATACANTE</p>
+<p class="lbl b" style="--i:0; left:960px; top:0; width:704px; font-size:24px">DELITO Y PENA (CÓDIGO PENAL)</p>
+<div class="node" style="--i:1; left:0; top:50px; width:700px; height:80px"><p>Sitio o perfil falso que imita al banco</p></div>
+<div class="node" style="--i:2; left:0; top:150px; width:700px; height:80px"><p>Entra a la banca en línea sin permiso</p></div>
+<div class="node" style="--i:3; left:0; top:250px; width:700px; height:80px"><p>Transfiere dinero con credenciales robadas</p></div>
+<div class="node" style="--i:4; left:0; top:350px; width:700px; height:80px"><p>Ransomware que cifra la base de datos</p></div>
+<div class="node" style="--i:5; left:0; top:450px; width:700px; height:80px"><p>Filtra la base de datos de clientes</p></div>
+<div class="node w" style="--i:2; left:960px; top:50px; width:704px; height:80px"><p>Art. 401 · 6 meses a 1 año</p></div>
+<div class="node w" style="--i:3; left:960px; top:150px; width:704px; height:80px"><p>Art. 398 · 6 a 18 meses</p></div>
+<div class="node w" style="--i:4; left:960px; top:250px; width:704px; height:80px"><p>Arts. 365 y 366 · 2 a 4 años, más un tercio</p></div>
+<div class="node w" style="--i:5; left:960px; top:350px; width:704px; height:80px"><p>Art. 399 · 1 a 3 años</p></div>
+<div class="node w" style="--i:6; left:960px; top:450px; width:704px; height:80px"><p>Art. 272 · 4 a 6 años</p></div>
+<p class="lbl b" style="--i:8; left:0; top:565px; width:1664px; font-size:28px">Honduras no tiene ley especial de delitos informáticos ni es parte del Convenio de Budapest.</p>
+</div>
+<aside>Los delitos que afectan a un banco están en el Código Penal vigente (Decreto 130-2017): suplantación de identidad por medios digitales (art. 401), acceso no autorizado (398), estafa con agravante por cometerse en el sector financiero (365 y 366), daños a datos y sistemas (399) y revelación de secretos, reformado en 2026 (272). Los artículos 275 y 403 sobre la responsabilidad de personas jurídicas fueron derogados por el Decreto 93-2021 y no se citan como vigentes. Fuente: Congreso Nacional de Honduras (2019, 2021, 2026).</aside>
 </section>
 
 <section id="modelo" data-transition="fade">
@@ -211,6 +377,25 @@ section.dark .cap, section.deep .cap { color: #F1D9D6; }
 <aside>El mapa ubica los 14 riesgos por probabilidad e impacto. Los dos más altos, con calificación 20, son el phishing contra clientes (R-01) y los servidores vulnerables (R-02): justo los problemas que reporta el caso.</aside>
 </section>
 
+<section id="cumplimiento" data-transition="fade">
+<p class="eyebrow">CUMPLIMIENTO</p>
+<h2>Tres de siete obligaciones de la CNBS, en riesgo</h2>
+<div class="host" style="height:620px">
+<p class="lbl b" style="--i:0; left:0; top:0; width:1664px; color:#710D17">Brecha probable: el problema que reporta el caso no ocurriría si el control funcionara</p>
+<div class="node w" style="--i:1; left:0; top:50px; width:528px; height:150px"><p>Doble factor en canales digitales<br>Circular 008/2023, art. 10</p></div>
+<div class="node w" style="--i:2; left:568px; top:50px; width:528px; height:150px"><p>Aviso de incidentes en 2 horas<br>GRD 793/2022, art. 21</p></div>
+<div class="node w" style="--i:3; left:1136px; top:50px; width:528px; height:150px"><p>Pruebas de intrusión por terceros<br>GRD 793/2022, art. 24</p></div>
+<p class="lbl b" style="--i:4; left:0; top:250px; width:1664px; color:#9A6B12">Por verificar: el caso no da información suficiente</p>
+<div class="node g" style="--i:5; left:0; top:300px; width:395px; height:130px"><p>Sin enlaces por correo o SMS</p></div>
+<div class="node g" style="--i:6; left:423px; top:300px; width:395px; height:130px"><p>Reporte del fraude al día hábil siguiente</p></div>
+<div class="node g" style="--i:7; left:846px; top:300px; width:395px; height:130px"><p>Alerta al cliente en tiempo real</p></div>
+<div class="node g" style="--i:8; left:1269px; top:300px; width:395px; height:130px"><p>Área de seguridad independiente de TI</p></div>
+<div class="node t" style="--i:10; left:0; top:490px; width:1664px; height:110px"><p>Se cierran en la primera fase (meses 1 a 3): si no se aplican, el banco responde por el 100 %</p></div>
+</div>
+<p class="src">Estado según el caso, no una auditoría. Fuente: CNBS (2022, 2023, 2024a, 2024b).</p>
+<aside>Con los problemas que reporta el caso se estima en qué obligaciones hay brechas. Tres tienen brecha probable y se relacionan con los riesgos críticos de la matriz: los intentos de acceso a cuentas indican que el doble factor no está deteniendo el ataque, hubo filtración de información financiera y hay vulnerabilidades en los servidores. Las otras cuatro quedan por verificar con una revisión del banco. Es un indicio, no un hallazgo de auditoría.</aside>
+</section>
+
 <section id="autenticacion" data-transition="fade">
 <p class="eyebrow">PROTEGER AL CLIENTE</p>
 <h2>Una operación, tres verificaciones</h2>
@@ -261,6 +446,36 @@ section.dark .cap, section.deep .cap { color: #F1D9D6; }
 <div class="node g" style="--i:7; left:0; top:520px; width:1664px; height:100px"><p>En el banco: PAN ilegible (AES y tokenización) y claves guardadas con control dual, fuera de TI</p></div>
 </div>
 <aside>AES es rápido, por eso cifra los datos; RSA resuelve el reparto seguro de la clave. La clave privada RSA nunca sale del servidor. El esquema es un diseño propio que sigue el enfoque híbrido de Awotunde et al. (2024); los requisitos 3.5.1 y 4.2.1 de PCI DSS exigen PAN ilegible y cifrado en tránsito.</aside>
+</section>
+
+<section id="pki" data-transition="fade">
+<p class="eyebrow">CERTIFICADOS</p>
+<h2>Una cadena de confianza para cada conexión</h2>
+<!-- raíz 0,200,300,140 ; intermedia 420,200,300,140 ; destinos x840 w824 y0,150,300,450 h110 -->
+<div class="host" style="height:620px">
+<svg class="layer" width="1664" height="620" viewBox="0 0 1664 620" aria-label="La autoridad raíz firma a la intermedia y esta emite certificados para servidores, servicios internos, empleados y túneles entre sucursales" style="--d:1000ms">
+<defs><marker id="pk1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#710D17" stroke="none"/></marker></defs>
+<path d="M304 270 H416" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#pk1)"/>
+<path d="M724 270 H780 V55 H836" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#pk1)"/>
+<path d="M724 270 H780 V205 H836" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#pk1)"/>
+<path d="M724 270 H780 V355 H836" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#pk1)"/>
+<path d="M724 270 H780 V505 H836" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#pk1)"/>
+<circle cx="304" cy="270" r="10" fill="#C8963E"><animateMotion dur="1.8s" repeatCount="indefinite" path="M0 0 H112"/></circle>
+<circle cx="724" cy="270" r="10" fill="#C8963E"><animateMotion dur="3s" begin="0.5s" repeatCount="indefinite" path="M0 0 H56 V-215 H112"/></circle>
+<circle cx="724" cy="270" r="10" fill="#C8963E"><animateMotion dur="3s" begin="1s" repeatCount="indefinite" path="M0 0 H56 V-65 H112"/></circle>
+<circle cx="724" cy="270" r="10" fill="#C8963E"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite" path="M0 0 H56 V85 H112"/></circle>
+<circle cx="724" cy="270" r="10" fill="#C8963E"><animateMotion dur="3s" begin="2s" repeatCount="indefinite" path="M0 0 H56 V235 H112"/></circle>
+</svg>
+<div class="node w" style="--i:1; left:0; top:200px; width:300px; height:140px"><p>Autoridad raíz<br>fuera de línea</p></div>
+<div class="node w" style="--i:2; left:420px; top:200px; width:300px; height:140px"><p>Autoridad intermedia<br>emite certificados</p></div>
+<div class="node" style="--i:3; left:840px; top:0; width:824px; height:110px"><p>Servidores: TLS 1.3 en la banca web y la app</p></div>
+<div class="node" style="--i:4; left:840px; top:150px; width:824px; height:110px"><p>Servicios internos: TLS mutuo (mTLS)</p></div>
+<div class="node" style="--i:5; left:840px; top:300px; width:824px; height:110px"><p>Administradores: certificado en un token físico</p></div>
+<div class="node" style="--i:6; left:840px; top:450px; width:824px; height:110px"><p>Sucursales: túneles IPsec autenticados</p></div>
+<p class="lbl c" style="--i:8; left:0; top:380px; width:720px; font-size:26px">Sin certificados, TLS, mTLS, IPsec y SSH no pueden verificar con quién hablan</p>
+</div>
+<p class="src">La firma electrónica tiene valor jurídico por la Ley sobre Firmas Electrónicas (Decreto 149-2013).</p>
+<aside>Un certificado digital vincula una clave pública con la identidad de su titular y lo firma una autoridad en la que las partes confían. La raíz se mantiene fuera de línea y firma a una intermedia, que emite los certificados. Se usan en cuatro lugares: servidores con TLS 1.3, servicios internos con TLS mutuo, administradores con tokens y túneles IPsec entre sucursales. En 0-RTT de TLS 1.3 los datos tempranos pueden ser reenviados, por eso el banco no los acepta para operaciones. Fuentes: Rescorla (2018); Feghhi et al. (1999); Congreso Nacional de Honduras (2013).</aside>
 </section>
 
 <section id="red" data-transition="fade">
@@ -459,6 +674,35 @@ section.dark .cap, section.deep .cap { color: #F1D9D6; }
 <aside>Un servidor sin parches es una entrada directa a las bases de datos. PCI DSS exige instalar los parches críticos en un máximo de un mes. La eficacia de los escáneres depende de los recursos de la red, así que se eligen según el entorno. La app móvil es el frente más expuesto: hay malware que abusa de la accesibilidad de Android.</aside>
 </section>
 
+<section id="politicas" data-transition="fade">
+<p class="eyebrow">POLÍTICAS</p>
+<h2>Proteger la información hasta destruirla</h2>
+<!-- izq x0 w700: título y0 ; niveles y50,170,290,410 h100 ; der x800 w864 : título y0 ; métodos y50 h210 w270 en x800,1097,1394 ; acta y320 h110 ; base y470 h110 -->
+<div class="host" style="height:600px">
+<svg class="layer" width="1664" height="600" viewBox="0 0 1664 600" aria-label="Del método de destrucción al acta firmada" style="--d:1000ms">
+<defs><marker id="po1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#710D17" stroke="none"/></marker></defs>
+<path d="M935 264 V316" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#po1)"/>
+<path d="M1232 264 V316" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#po1)"/>
+<path d="M1529 264 V316" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#po1)"/>
+<circle cx="935" cy="264" r="9" fill="#C8963E"><animateMotion dur="2s" repeatCount="indefinite" path="M0 0 V52"/></circle>
+<circle cx="1232" cy="264" r="9" fill="#C8963E"><animateMotion dur="2s" begin="0.6s" repeatCount="indefinite" path="M0 0 V52"/></circle>
+<circle cx="1529" cy="264" r="9" fill="#C8963E"><animateMotion dur="2s" begin="1.2s" repeatCount="indefinite" path="M0 0 V52"/></circle>
+</svg>
+<p class="lbl b" style="--i:0; left:0; top:0; width:700px; font-size:24px">CUATRO NIVELES DE INFORMACIÓN</p>
+<div class="node" style="--i:1; left:0; top:50px; width:700px; height:100px; background:#FFFBF7"><p>Pública · tarifarios y memorias</p></div>
+<div class="node g" style="--i:2; left:0; top:170px; width:700px; height:100px"><p>Interna · manuales y comunicados</p></div>
+<div class="node a" style="--i:3; left:0; top:290px; width:700px; height:100px"><p>Confidencial · estados de cuenta</p></div>
+<div class="node w" style="--i:4; left:0; top:410px; width:700px; height:100px"><p>Restringida · tarjetas, claves y código</p></div>
+<p class="lbl b" style="--i:0; left:800px; top:0; width:864px; font-size:24px">DESTRUCCIÓN SEGURA DE MEDIOS</p>
+<div class="node" style="--i:5; left:800px; top:50px; width:270px; height:210px"><p>Limpiar<br>sobrescribir discos que se reutilizan</p></div>
+<div class="node w" style="--i:6; left:1097px; top:50px; width:270px; height:210px"><p>Purgar<br>borrado criptográfico en SSD</p></div>
+<div class="node w" style="--i:7; left:1394px; top:50px; width:270px; height:210px"><p>Destruir<br>triturado físico</p></div>
+<div class="node g" style="--i:8; left:800px; top:320px; width:864px; height:110px"><p>Acta firmada por custodio, seguridad, cumplimiento y auditoría</p></div>
+<div class="node t" style="--i:10; left:800px; top:470px; width:864px; height:110px"><p>Base legal: hábeas data (art. 182) y reserva bancaria (art. 34)</p></div>
+</div>
+<aside>La política de confidencialidad clasifica la información en cuatro niveles; lo restringido, como los datos de tarjetas y las claves maestras, se cifra y solo se accede con doble factor. La destrucción sigue NIST SP 800-88 Rev. 2: limpiar, purgar o destruir según el medio; en SSD el borrado criptográfico, porque formatear no elimina las versiones anteriores de los datos (Cui et al., 2022). Cada destrucción queda en un acta. Honduras no tiene ley de protección de datos personales, así que la política de privacidad se apoya en la Constitución (arts. 76, 100 y 182) y en el artículo 34 de la Ley del Sistema Financiero.</aside>
+</section>
+
 <section id="ruta" data-transition="fade">
 <p class="eyebrow">IMPLEMENTACIÓN</p>
 <h2>18 meses, tres fases</h2>
@@ -486,28 +730,61 @@ section.dark .cap, section.deep .cap { color: #F1D9D6; }
 <aside>La hoja de ruta ordena las acciones de los 12 puntos del caso. Primero lo que la CNBS ya exige (doble factor, alertas, aviso en 2 horas), después cifrado y red, y al final las pruebas externas y el piloto poscuántico. Plazos comunes para todas las áreas.</aside>
 </section>
 
+<section id="limitaciones" data-transition="fade">
+<p class="eyebrow">LÍMITES Y SIGUIENTES PASOS</p>
+<h2>Lo que no probamos y lo que sigue</h2>
+<!-- filas y60,190,320,450 h100 ; izq x0 w760 ; der x904 w760 ; flecha 764..900 -->
+<div class="host" style="height:620px">
+<svg class="layer" width="1664" height="620" viewBox="0 0 1664 620" aria-label="Cada límite del trabajo se convierte en un paso siguiente" style="--d:1000ms">
+<defs><marker id="li1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#710D17" stroke="none"/></marker></defs>
+<path d="M764 110 H900" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#li1)"/>
+<path d="M764 240 H900" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#li1)"/>
+<path d="M764 370 H900" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#li1)"/>
+<path d="M764 500 H900" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#li1)"/>
+<circle cx="764" cy="110" r="9" fill="#C8963E"><animateMotion dur="2s" repeatCount="indefinite" path="M0 0 H136"/></circle>
+<circle cx="764" cy="240" r="9" fill="#C8963E"><animateMotion dur="2s" begin="0.5s" repeatCount="indefinite" path="M0 0 H136"/></circle>
+<circle cx="764" cy="370" r="9" fill="#C8963E"><animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M0 0 H136"/></circle>
+<circle cx="764" cy="500" r="9" fill="#C8963E"><animateMotion dur="2s" begin="1.5s" repeatCount="indefinite" path="M0 0 H136"/></circle>
+</svg>
+<p class="lbl b" style="--i:0; left:0; top:10px; width:760px; font-size:24px">LÍMITE</p>
+<p class="lbl b" style="--i:0; left:904px; top:10px; width:760px; font-size:24px; color:#1F5F6B">SIGUIENTE PASO</p>
+<div class="node" style="--i:1; left:0; top:60px; width:760px; height:100px"><p>El modelo no se probó en operación</p></div>
+<div class="node" style="--i:2; left:0; top:190px; width:760px; height:100px"><p>La infraestructura es un supuesto del equipo</p></div>
+<div class="node" style="--i:3; left:0; top:320px; width:760px; height:100px"><p>13 de 25 artículos, solo por su resumen</p></div>
+<div class="node" style="--i:4; left:0; top:450px; width:760px; height:100px"><p>No se calcularon los costos</p></div>
+<div class="node t" style="--i:2; left:904px; top:60px; width:760px; height:100px"><p>Piloto en 2 sucursales y medición</p></div>
+<div class="node t" style="--i:3; left:904px; top:190px; width:760px; height:100px"><p>Matriz con datos reales de incidentes</p></div>
+<div class="node t" style="--i:4; left:904px; top:320px; width:760px; height:100px"><p>Leer los 13 artículos completos</p></div>
+<div class="node t" style="--i:5; left:904px; top:450px; width:760px; height:100px"><p>Costo por fase de la hoja de ruta</p></div>
+</div>
+<aside>Declaramos las limitaciones para que los resultados se lean con precisión. El modelo es un diseño y su eficacia solo se mide con el piloto. La infraestructura es supuesta porque el caso no la describe. De 13 artículos solo se usó el resumen oficial de Scopus. No se calcularon costos. Además, Honduras no tiene una cifra oficial de ciberataques, por eso se usaron solo reclamos y casos de la CNBS y del Ministerio Público; y las normas ISO son de pago, así que sus controles se confirmaron con la correspondencia que publica el NIST.</aside>
+</section>
+
 <section id="conclusiones" class="dark" data-transition="fade">
+<img src="servidores.jpg" alt="Servidores en un centro de datos" style="position:absolute; left:1300px; top:0; width:620px; height:1080px; object-fit:cover">
+<div style="position:absolute; left:1300px; top:0; width:620px; height:1080px; background:#710D17; opacity:0.55"></div>
 <p class="eyebrow">CONCLUSIONES</p>
 <h2>Tres ideas para llevarse</h2>
-<div class="host" style="height:640px; margin-top:50px">
-<p class="big in" style="--i:1; position:absolute; left:0; top:0; width:200px; font-size:150px; color:#E8C98A">1</p>
-<p class="in" style="--i:1; position:absolute; left:240px; top:20px; width:1400px; margin:0; font-size:46px; line-height:1.25; font-weight:600; color:#FBEFEA">Ningún control aislado alcanza: el modelo une tecnología, procesos y personas.</p>
-<p class="big in" style="--i:3; position:absolute; left:0; top:210px; width:200px; font-size:150px; color:#E8C98A">2</p>
-<p class="in" style="--i:3; position:absolute; left:240px; top:230px; width:1400px; margin:0; font-size:46px; line-height:1.25; font-weight:600; color:#FBEFEA">Cada uno de los 14 riesgos tiene un control, una norma, un responsable y un plazo.</p>
-<p class="big in" style="--i:5; position:absolute; left:0; top:420px; width:200px; font-size:150px; color:#E8C98A">3</p>
-<p class="in" style="--i:5; position:absolute; left:240px; top:440px; width:1400px; margin:0; font-size:46px; line-height:1.25; font-weight:600; color:#FBEFEA">Las obligaciones de la CNBS quedan dentro del diseño: si falla el control, el banco responde por el 100 %.</p>
+<div class="host" style="height:640px; margin-top:50px; width:1100px">
+<p class="big in" style="--i:1; position:absolute; left:0; top:0; width:140px; font-size:140px; color:#E8C98A">1</p>
+<p class="in" style="--i:1; position:absolute; left:170px; top:10px; width:930px; margin:0; font-size:40px; line-height:1.25; font-weight:600; color:#FBEFEA">Ningún control aislado alcanza: el modelo une tecnología, procesos y personas.</p>
+<p class="big in" style="--i:3; position:absolute; left:0; top:210px; width:140px; font-size:140px; color:#E8C98A">2</p>
+<p class="in" style="--i:3; position:absolute; left:170px; top:220px; width:930px; margin:0; font-size:40px; line-height:1.25; font-weight:600; color:#FBEFEA">Cada uno de los 14 riesgos tiene un control, una norma, un responsable y un plazo.</p>
+<p class="big in" style="--i:5; position:absolute; left:0; top:420px; width:140px; font-size:140px; color:#E8C98A">3</p>
+<p class="in" style="--i:5; position:absolute; left:170px; top:430px; width:930px; margin:0; font-size:40px; line-height:1.25; font-weight:600; color:#FBEFEA">Las obligaciones de la CNBS están dentro del diseño: si el control falla, el banco responde por el 100 %.</p>
 </div>
-<aside>Cierre del modelo: el valor está en la integración y en la trazabilidad entre riesgo, control, norma, responsable y plazo. Limitación a declarar: es un diseño, todavía no probado en operación.</aside>
+<aside>Cierre del modelo: el valor está en la integración y en la trazabilidad entre riesgo, control, norma, responsable y plazo. Limitación a declarar: es un diseño, todavía no probado en operación. Foto: Unsplash.</aside>
 </section>
 
-<section id="cierre" class="deep" data-transition="fade">
-<img src="logo.png" alt="Logo UNICAH" style="position:absolute; left:128px; top:96px; width:260px; height:150px; object-fit:contain; background:#F7F2EC; border-radius:16px; padding:16px; box-sizing:border-box">
-<h1 class="in" style="--i:1; position:absolute; left:128px; top:380px; width:1600px; font-size:120px; font-weight:700; color:#FBEFEA; margin:0; line-height:1.05">Preguntas</h1>
-<p class="in" style="--i:2; position:absolute; left:128px; top:560px; width:1500px; margin:0; font-size:38px; color:#F1D9D6; line-height:1.3">Modelo integral de ciberseguridad para BAC</p>
-<p class="in" style="--i:3; position:absolute; left:128px; top:760px; width:1600px; margin:0; font-size:28px; color:#E8C98A; line-height:1.5">Fernando José Barahona · Fernando Medina · Allan Lanza<br>Luis Fabricio Ávila · Eduin Gutiérrez · Jesús Flores</p>
-<aside>Integrantes del Grupo 2. Seguridad Informática IF-360, sección 1101, docente Luis Palma.</aside>
+<section id="cierre" class="deep" data-transition="fade" style="padding:0">
+<img src="candado.jpg" alt="Candado abierto entre teclas de computador bajo luz roja" style="position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover">
+<div style="position:absolute; left:0; top:0; width:1920px; height:1080px; background:#3A0A10; opacity:0.78"></div>
+<img src="logo.png" alt="Logo de UNICAH" style="position:absolute; left:128px; top:96px; width:260px; height:150px; object-fit:contain; background:#F7F2EC; border-radius:16px; padding:16px; box-sizing:border-box">
+<h1 class="in" style="--i:1; position:absolute; left:128px; top:380px; width:1600px; font-size:130px; font-weight:700; color:#FBEFEA; margin:0; line-height:1.05">Preguntas</h1>
+<p class="in" style="--i:2; position:absolute; left:128px; top:570px; width:1500px; margin:0; font-size:40px; color:#F1D9D6; line-height:1.3">Modelo integral de ciberseguridad para BAC</p>
+<p class="in" style="--i:3; position:absolute; left:128px; top:930px; width:1664px; margin:0; font-size:24px; color:#E8C98A; line-height:1.4">Fotografías: Unsplash (licencia Unsplash) · Logo de BAC: Wikimedia Commons, marca de su titular · Logo de UNICAH</p>
+<aside>Cierre y preguntas. Créditos: fotografías de Unsplash; logo de BAC de Wikimedia Commons (marca de su titular); logo de UNICAH.</aside>
 </section>
-
 
 </div>
 <div id="nav"><b id="p">&#8592;</b><span id="n"></span><b id="s">&#8594;</b></div>
