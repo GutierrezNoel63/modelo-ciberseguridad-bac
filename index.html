@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modelo integral de ciberseguridad para BAC</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+*{margin:0}html,body{height:100%;background:#1b0a0d;overflow:hidden}
+body{font:32px/1.2 'Inter',Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{display:none;width:1920px;height:1080px;overflow:hidden;box-sizing:border-box;position:absolute;left:0;top:0}
+#stage>section.on{display:block}
+aside{display:none}
+h1{font-size:96px;font-weight:600}h2{font-size:64px;font-weight:600}
+#nav{position:fixed;left:0;right:0;bottom:10px;text-align:center;color:#EBD3D5;font:16px Arial,sans-serif;opacity:.8}
+#nav b{cursor:pointer;padding:0 14px;font-size:20px}
+</style><style>
+:root {
+  --wine: #710D17;
+  --wine2: #9B2D3A;
+  --deep: #3A0A10;
+  --cream: #F7F2EC;
+  --card: #FFFBF7;
+  --rose: #EBD3D5;
+  --teal: #1F5F6B;
+  --gold: #C8963E;
+  --ink: #2B1215;
+  --soft: #5C4A4D;
+}
+
+body { font-family: 'Inter', Arial, sans-serif; color: #2B1215; }
+
+section {
+  background: #F7F2EC;
+  color: #2B1215;
+  padding: 112px 128px 150px;
+  font-family: 'Inter', Arial, sans-serif;
+}
+section.dark { background: #710D17; color: #FBEFEA; }
+section.deep { background: #3A0A10; color: #FBEFEA; }
+
+h1, h2, h3 { font-family: 'Times New Roman', Georgia, serif; }
+h2 { font-size: 64px; font-weight: 700; color: #710D17; margin: 0; line-height: 1.1; }
+section.dark h2, section.deep h2 { color: #FBEFEA; }
+h3 { font-size: 36px; font-weight: 700; margin: 0; }
+
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: #1F5F6B; margin: 0 0 12px; }
+section.dark .eyebrow, section.deep .eyebrow { color: #E8C98A; }
+.sub { font-size: 30px; color: #5C4A4D; margin: 14px 0 0; line-height: 1.3; }
+
+.host { position: relative; width: 1664px; height: 620px; margin-top: 26px; }
+.layer { position: absolute; left: 0; top: 0; animation: fadein .8s both; animation-delay: 1000ms; }
+
+.node {
+  position: absolute; box-sizing: border-box; border-radius: 16px;
+  background: #FFFBF7; border: 3px solid #710D17;
+  display: flex; align-items: center; justify-content: center;
+  padding: 8px 14px;
+  animation: pop .6s both; animation-delay: calc(var(--i) * 150ms);
+}
+.node p { margin: 0; font-size: 28px; font-weight: 600; text-align: center; line-height: 1.2; color: #2B1215; }
+.node.w { background: #710D17; border-color: #710D17; }
+.node.w p { color: #FBEFEA; }
+.node.t { background: #1F5F6B; border-color: #1F5F6B; }
+.node.t p { color: #F3FBFA; }
+.node.g { background: #F3E3BF; border-color: #C8963E; }
+.node.r { background: #EBD3D5; border-color: #9B2D3A; }
+
+.node.a { background: #E3A2A9; border-color: #9B2D3A; }
+.cell { height: 108px; box-sizing: border-box; border: 2px solid #F7F2EC; animation: fadein .6s both; animation-delay: calc(var(--i) * 140ms); }
+.c0 { background: #FFFBF7; }
+.c1 { background: #F3E3BF; }
+.c2 { background: #E3A2A9; }
+.c3 { background: #710D17; }
+
+.lbl { position: absolute; margin: 0; font-size: 26px; color: #5C4A4D; line-height: 1.25; animation: pop .6s both; animation-delay: calc(var(--i) * 150ms); }
+.lbl.b { font-weight: 600; color: #710D17; }
+.lbl.c { text-align: center; }
+
+.big { font-family: 'Times New Roman', Georgia, serif; font-weight: 700; color: #710D17; margin: 0; line-height: 1; }
+.cap { font-size: 30px; color: #5C4A4D; margin: 0; line-height: 1.3; }
+section.dark .cap, section.deep .cap { color: #F1D9D6; }
+
+.src { position: absolute; left: 128px; bottom: 64px; width: 1664px; margin: 0; font-size: 24px; color: #5C4A4D; }
+
+@keyframes pop { from { opacity: 0; transform: translateY(18px); } }
+@keyframes fadein { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+
+.in { animation: rise .7s both; animation-delay: calc(var(--i) * 180ms); }
+
+</style></head><body>
+<div id="stage">
+<section id="cover" data-transition="fade" style="padding:0">
+<div style="position:absolute; left:1120px; top:0; width:800px; height:1080px; background:#710D17; border-radius:420px 0 0 0"></div>
+<div style="position:absolute; left:1300px; top:0; width:620px; height:1080px; background:#3A0A10; border-radius:520px 0 0 0; opacity:0.55"></div>
+<img src="logo.png" alt="Logo UNICAH" style="position:absolute; left:128px; top:96px; width:300px; height:172px; object-fit:contain">
+<p class="eyebrow in" style="--i:1; position:absolute; left:128px; top:330px; width:980px">SEGURIDAD INFORMÁTICA IF-360 · CASO 2</p>
+<h1 class="in" style="--i:2; position:absolute; left:128px; top:384px; width:1000px; font-size:88px; font-weight:700; color:#710D17; margin:0; line-height:1.05">Modelo integral de ciberseguridad para BAC</h1>
+<p class="in" style="--i:3; position:absolute; left:128px; top:700px; width:960px; margin:0; font-size:34px; color:#5C4A4D; line-height:1.3">Cómo un banco con 15 sucursales detiene el fraude, protege sus datos y responde a tiempo.</p>
+<p class="in" style="--i:4; position:absolute; left:128px; top:880px; width:960px; margin:0; font-size:26px; color:#2B1215; line-height:1.45"><b>Grupo 2</b> · Docente Luis Palma · UNICAH<br>2 de diciembre de 2026</p>
+<aside>Presentación del modelo de ciberseguridad para BAC (caso 2). Objetivo: mostrar el flujo completo, del problema a la implementación, en unos 12 minutos.</aside>
+</section>
+
+<section id="problema" data-transition="fade">
+<p class="eyebrow">EL PROBLEMA</p>
+<h2>El fraude digital ya es parte del día a día</h2>
+<div class="host" style="height:560px; margin-top:40px">
+<div style="position:absolute; left:0; top:40px; width:520px; height:440px; background:#FFFBF7; border-radius:20px; border:3px solid #710D17" class="in" id="n1"></div>
+<p class="big in" style="--i:1; position:absolute; left:40px; top:90px; width:440px; font-size:140px">23.7 %</p>
+<p class="cap in" style="--i:1; position:absolute; left:40px; top:270px; width:440px">de las personas con cuenta recibió un intento de fraude en un año</p>
+<div style="position:absolute; left:572px; top:40px; width:520px; height:440px; background:#FFFBF7; border-radius:20px; border:3px solid #710D17" class="in"></div>
+<p class="big in" style="--i:3; position:absolute; left:612px; top:100px; width:440px; font-size:104px">297 → 1,435</p>
+<p class="cap in" style="--i:3; position:absolute; left:612px; top:270px; width:440px">reclamos por phishing en bancos, de 2022 a 2024</p>
+<div style="position:absolute; left:1144px; top:40px; width:520px; height:440px; background:#710D17; border-radius:20px" class="in"></div>
+<p class="big in" style="--i:5; position:absolute; left:1184px; top:90px; width:440px; font-size:140px; color:#FBEFEA">USD 6.3 M</p>
+<p class="cap in" style="--i:5; position:absolute; left:1184px; top:270px; width:440px; color:#F1D9D6">cuesta en promedio una filtración de datos en el sector financiero</p>
+</div>
+<p class="src">Fuentes: CNBS e INE (2025); CNBS (2026); IBM (2026).</p>
+<aside>Tres cifras bastan para entender el problema: casi una de cada cuatro personas con cuenta recibió un intento de fraude, los reclamos por phishing se multiplicaron casi por cinco y una filtración en finanzas cuesta USD 6.3 millones en promedio.</aside>
+</section>
+
+<section id="causas" data-transition="fade">
+<p class="eyebrow">EL CASO</p>
+<h2>Cinco problemas, las mismas causas</h2>
+<!-- causas 0,0,420,100 ... 0,150 ... 0,300 ... 0,450 ; hub 640,200,380,120 ; efectos 1240,60,420,110  1240,255,420,110  1240,450,420,110 -->
+<div class="host" style="height:620px">
+<svg class="layer" width="1664" height="620" viewBox="0 0 1664 620" aria-label="Las cuatro causas convergen en los cinco problemas y estos terminan en pérdida de dinero, de datos y de confianza" style="--d:1100ms">
+<defs><marker id="ac1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#710D17" stroke="none"/></marker></defs>
+<path d="M420 50 H530 V260 H636" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#ac1)"/>
+<path d="M420 200 H500 V260 H636" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#ac1)"/>
+<path d="M420 350 H500 V260 H636" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#ac1)"/>
+<path d="M420 500 H530 V260 H636" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#ac1)"/>
+<path d="M1020 260 H1130 V115 H1236" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#ac1)"/>
+<path d="M1020 260 H1236" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#ac1)"/>
+<path d="M1020 260 H1130 V505 H1236" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#ac1)"/>
+<circle cx="420" cy="50" r="10" fill="#C8963E"><animateMotion dur="3.2s" repeatCount="indefinite" path="M0 0 H110 V210 H216"/></circle>
+<circle cx="420" cy="200" r="10" fill="#C8963E"><animateMotion dur="3.2s" begin="0.6s" repeatCount="indefinite" path="M0 0 H80 V60 H216"/></circle>
+<circle cx="420" cy="350" r="10" fill="#C8963E"><animateMotion dur="3.2s" begin="1.2s" repeatCount="indefinite" path="M0 0 H80 V-90 H216"/></circle>
+<circle cx="420" cy="500" r="10" fill="#C8963E"><animateMotion dur="3.2s" begin="1.8s" repeatCount="indefinite" path="M0 0 H110 V-240 H216"/></circle>
+<circle cx="1020" cy="260" r="10" fill="#C8963E"><animateMotion dur="2.6s" repeatCount="indefinite" path="M0 0 H110 V-145 H216"/></circle>
+<circle cx="1020" cy="260" r="10" fill="#C8963E"><animateMotion dur="2.6s" begin="0.8s" repeatCount="indefinite" path="M0 0 H216"/></circle>
+<circle cx="1020" cy="260" r="10" fill="#C8963E"><animateMotion dur="2.6s" begin="1.6s" repeatCount="indefinite" path="M0 0 H110 V245 H216"/></circle>
+</svg>
+<div class="node" style="--i:1; left:0; top:0; width:420px; height:100px"><p>Personas sin capacitación</p></div>
+<div class="node" style="--i:2; left:0; top:150px; width:420px; height:100px"><p>Autenticación débil</p></div>
+<div class="node" style="--i:3; left:0; top:300px; width:420px; height:100px"><p>Accesos sin control</p></div>
+<div class="node" style="--i:4; left:0; top:450px; width:420px; height:100px"><p>Servidores sin parches</p></div>
+<div class="node w" style="--i:5; left:640px; top:190px; width:380px; height:140px"><p>5 problemas del caso: fraude, phishing, accesos, filtración, servidores</p></div>
+<div class="node r" style="--i:7; left:1240px; top:60px; width:420px; height:110px"><p>Pérdida de dinero</p></div>
+<div class="node r" style="--i:8; left:1240px; top:205px; width:420px; height:110px"><p>Pérdida de datos</p></div>
+<div class="node r" style="--i:9; left:1240px; top:450px; width:420px; height:110px"><p>Pérdida de confianza</p></div>
+</div>
+<aside>Los cinco problemas del caso no son aislados: comparten causas. Por eso el modelo no ataca cada problema por separado, sino las causas.</aside>
+</section>
+
+<section id="modelo" data-transition="fade">
+<p class="eyebrow">LA PROPUESTA</p>
+<h2>El modelo, de punta a punta</h2>
+<!-- C 0,40,360,150  P 434,40,360,150  R 868,40,360,150  D 1302,40,362,150 ; SIEM 0,300,1664,80 ; CSIRT 0,460,1664,80 -->
+<div class="host" style="height:560px">
+<svg class="layer" width="1664" height="560" viewBox="0 0 1664 560" aria-label="Flujo del cliente al perímetro, la red y los datos, con monitoreo continuo y respuesta a incidentes debajo" style="--d:1000ms">
+<defs><marker id="am1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#710D17" stroke="none"/></marker>
+<marker id="am2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F5F6B" stroke="none"/></marker></defs>
+<path d="M364 115 H430" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#am1)"/>
+<path d="M798 115 H864" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#am1)"/>
+<path d="M1232 115 H1298" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#am1)"/>
+<path d="M180 194 V296" fill="none" stroke="#1F5F6B" stroke-width="3" stroke-dasharray="10 8"/>
+<path d="M614 194 V296" fill="none" stroke="#1F5F6B" stroke-width="3" stroke-dasharray="10 8"/>
+<path d="M1048 194 V296" fill="none" stroke="#1F5F6B" stroke-width="3" stroke-dasharray="10 8"/>
+<path d="M1482 194 V296" fill="none" stroke="#1F5F6B" stroke-width="3" stroke-dasharray="10 8"/>
+<path d="M832 384 V456" fill="none" stroke="#1F5F6B" stroke-width="4" marker-end="url(#am2)"/>
+<circle cx="180" cy="115" r="11" fill="#C8963E"><animateMotion dur="5s" repeatCount="indefinite" path="M0 0 H1302"/></circle>
+<circle cx="832" cy="384" r="9" fill="#C8963E"><animateMotion dur="2s" repeatCount="indefinite" path="M0 0 V72"/></circle>
+</svg>
+<div class="node" style="--i:1; left:0; top:40px; width:360px; height:150px"><p>Clientes<br>web y app móvil</p></div>
+<div class="node" style="--i:2; left:434px; top:40px; width:360px; height:150px"><p>Perímetro<br>firewall, WAF y DMZ</p></div>
+<div class="node" style="--i:3; left:868px; top:40px; width:360px; height:150px"><p>Red entre sucursales<br>Zero Trust</p></div>
+<div class="node w" style="--i:4; left:1302px; top:40px; width:362px; height:150px"><p>Datos y servidores<br>cifrados y al día</p></div>
+<div class="node t" style="--i:6; left:0; top:300px; width:1664px; height:80px"><p>Monitoreo continuo con SIEM: todo queda registrado y alerta en minutos</p></div>
+<div class="node w" style="--i:7; left:0; top:460px; width:1664px; height:80px"><p>CSIRT: contiene, recupera y avisa a la CNBS en 2 horas</p></div>
+</div>
+<aside>Cada capa responde a un riesgo de la matriz. Arriba va el flujo de una operación; debajo, lo que vigila y responde cuando algo falla. Los siguientes apartados abren cada capa.</aside>
+</section>
+
+<section id="riesgos" data-transition="fade">
+<p class="eyebrow">LOS RIESGOS</p>
+<h2>14 riesgos, 7 críticos</h2>
+<!-- mapa: columnas impacto 1..5, filas probabilidad 5 (arriba) a 1; celdas 150x108 desde x110 -->
+<div class="host" style="height:640px; margin-top:20px">
+<p class="lbl b c" style="--i:0; left:0; top:240px; width:100px">Prob.</p>
+<p class="lbl b c" style="--i:0; left:110px; top:566px; width:750px">Impacto →</p>
+<div style="position:absolute; left:110px; top:0; width:750px; height:540px; display:grid; grid-template-columns:150px 150px 150px 150px 150px">
+<div class="cell c1" style="--i:1"></div><div class="cell c2" style="--i:1"></div><div class="cell c3" style="--i:1"></div><div class="cell c3" style="--i:1"></div><div class="cell c3" style="--i:1"></div>
+<div class="cell c0" style="--i:2"></div><div class="cell c1" style="--i:2"></div><div class="cell c2" style="--i:2"></div><div class="cell c3" style="--i:2"></div><div class="cell c3" style="--i:2"></div>
+<div class="cell c0" style="--i:3"></div><div class="cell c1" style="--i:3"></div><div class="cell c1" style="--i:3"></div><div class="cell c2" style="--i:3"></div><div class="cell c3" style="--i:3"></div>
+<div class="cell c0" style="--i:4"></div><div class="cell c0" style="--i:4"></div><div class="cell c1" style="--i:4"></div><div class="cell c1" style="--i:4"></div><div class="cell c2" style="--i:4"></div>
+<div class="cell c0" style="--i:5"></div><div class="cell c0" style="--i:5"></div><div class="cell c0" style="--i:5"></div><div class="cell c0" style="--i:5"></div><div class="cell c1" style="--i:5"></div>
+</div>
+<!-- R-01 P5/I4 (560,0) | R-02 P4/I5 (710,108) | R-03 R-04 P4/I4 (560,108) | R-09 P4/I3 (410,108) | R-05..07 P3/I5 (710,216) | R-08 R-10..12 P3/I4 (560,216) | R-13 R-14 P2/I4 (560,324) -->
+<p class="lbl b c" style="--i:7; left:560px; top:38px; width:150px; color:#FBEFEA">R-01</p>
+<p class="lbl b c" style="--i:8; left:710px; top:146px; width:150px; color:#FBEFEA">R-02</p>
+<p class="lbl b c" style="--i:8; left:560px; top:122px; width:150px; color:#FBEFEA">R-03<br>R-04</p>
+<p class="lbl b c" style="--i:8; left:410px; top:146px; width:150px; color:#2B1215">R-09</p>
+<p class="lbl b c" style="--i:9; left:710px; top:230px; width:150px; color:#FBEFEA">R-05 R-06<br>R-07</p>
+<p class="lbl b c" style="--i:9; left:560px; top:230px; width:150px; color:#2B1215">R-08 R-10<br>R-11 R-12</p>
+<p class="lbl b c" style="--i:10; left:560px; top:338px; width:150px; color:#2B1215">R-13<br>R-14</p>
+<div class="node w" style="--i:8; left:1000px; top:40px; width:664px; height:140px"><p>7 críticos<br>se atienden de inmediato</p></div>
+<div class="node a" style="--i:10; left:1000px; top:220px; width:664px; height:140px"><p>5 altos<br>corto plazo</p></div>
+<div class="node g" style="--i:12; left:1000px; top:400px; width:664px; height:140px"><p>2 medios<br>se mantienen y revisan</p></div>
+</div>
+<p class="src">Nivel = probabilidad × impacto (escala de 1 a 5). Matriz completa en el Apéndice F.</p>
+<aside>El mapa ubica los 14 riesgos por probabilidad e impacto. Los dos más altos, con calificación 20, son el phishing contra clientes (R-01) y los servidores vulnerables (R-02): justo los problemas que reporta el caso.</aside>
+</section>
+
+<section id="autenticacion" data-transition="fade">
+<p class="eyebrow">PROTEGER AL CLIENTE</p>
+<h2>Una operación, tres verificaciones</h2>
+<!-- C 0,100,300,140  1 400,100,300,140  2 800,100,300,140  B 1364,100,300,140 ; alertas 800,400,864,110 ; sin enlaces 0,400,700,110 -->
+<div class="host" style="height:600px">
+<svg class="layer" width="1664" height="600" viewBox="0 0 1664 600" aria-label="El cliente pasa por doble factor, canal cifrado y llega al banco, que alerta al cliente en tiempo real" style="--d:1000ms">
+<defs><marker id="au1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#710D17" stroke="none"/></marker>
+<marker id="au2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F5F6B" stroke="none"/></marker></defs>
+<path d="M304 170 H396" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#au1)"/>
+<path d="M704 170 H796" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#au1)"/>
+<path d="M1104 170 H1360" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#au1)"/>
+<path d="M1514 244 V310 H1232 V396" fill="none" stroke="#1F5F6B" stroke-width="4" stroke-dasharray="12 9" marker-end="url(#au2)"/>
+<circle cx="150" cy="170" r="11" fill="#C8963E"><animateMotion dur="4.5s" repeatCount="indefinite" path="M0 0 H1364"/></circle>
+<circle cx="1514" cy="244" r="10" fill="#1F5F6B"><animateMotion dur="3.5s" begin="2s" repeatCount="indefinite" path="M0 0 V66 H-282 V86"/></circle>
+</svg>
+<div class="node" style="--i:1; left:0; top:100px; width:300px; height:140px"><p>Cliente<br>web o app</p></div>
+<div class="node w" style="--i:2; left:400px; top:100px; width:300px; height:140px"><p>1. Doble factor<br>clave + biometría u OTP</p></div>
+<div class="node w" style="--i:3; left:800px; top:100px; width:300px; height:140px"><p>2. Canal cifrado<br>TLS 1.3</p></div>
+<div class="node" style="--i:4; left:1364px; top:100px; width:300px; height:140px"><p>Banca<br>servidor del banco</p></div>
+<div class="node t" style="--i:6; left:800px; top:400px; width:864px; height:110px"><p>3. Alerta en tiempo real al cliente por cada operación con tarjeta o cambio de datos</p></div>
+<div class="node g" style="--i:7; left:0; top:400px; width:700px; height:110px"><p>El banco nunca envía enlaces por correo ni SMS</p></div>
+<p class="lbl b" style="--i:8; left:0; top:20px; width:700px">Circular CNBS 008/2023</p>
+</div>
+<p class="src">Fuentes: CNBS (2023, 2024a, 2024b); PCI DSS v4.0.1, requisitos 4.2.1 y 8.4.2.</p>
+<aside>Si el banco no aplica el doble factor, responde por el 100 % de la pérdida del cliente (Circular 008/2023, art. 20). Por eso el flujo del cliente tiene tres verificaciones: identidad, canal y aviso inmediato.</aside>
+</section>
+
+<section id="cripto" data-transition="fade">
+<p class="eyebrow">PROTEGER LOS DATOS</p>
+<h2>Cifrado híbrido: AES para datos, RSA para claves</h2>
+<!-- app 0,0,360,490 ; servidor 1304,0,360,490 ; flechas y=130 (←), 280 (→), 430 (↔) entre x364 y x1300 ; barra 0,520,1664,100 -->
+<div class="host" style="height:620px">
+<svg class="layer" width="1664" height="620" viewBox="0 0 1664 620" aria-label="Tres pasos entre la app y el servidor: certificado, clave AES cerrada con RSA y datos cifrados con AES" style="--d:1000ms">
+<defs><marker id="cr1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#710D17" stroke="none"/></marker>
+<marker id="cr2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F5F6B" stroke="none"/></marker></defs>
+<path d="M1300 130 H372" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#cr1)"/>
+<path d="M368 280 H1292" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#cr1)"/>
+<path d="M372 430 H1292" fill="none" stroke="#1F5F6B" stroke-width="4" marker-start="url(#cr2)" marker-end="url(#cr2)"/>
+<circle cx="1300" cy="130" r="11" fill="#C8963E"><animateMotion dur="3.2s" repeatCount="indefinite" path="M0 0 H-930"/></circle>
+<circle cx="368" cy="280" r="11" fill="#C8963E"><animateMotion dur="3.2s" begin="1s" repeatCount="indefinite" path="M0 0 H930"/></circle>
+<circle cx="368" cy="430" r="11" fill="#C8963E"><animateMotion dur="3.6s" begin="2s" repeatCount="indefinite" path="M0 0 H930 H0"/></circle>
+</svg>
+<div class="node w" style="--i:1; left:0; top:0; width:360px; height:490px"><p>App o web<br>del cliente</p></div>
+<div class="node w" style="--i:2; left:1304px; top:0; width:360px; height:490px"><p>Servidor<br>del banco</p></div>
+<p class="lbl c" style="--i:3; left:420px; top:52px; width:824px">1. El banco entrega su certificado con la clave pública RSA</p>
+<p class="lbl c" style="--i:4; left:420px; top:202px; width:824px">2. La app crea una clave AES temporal y la envía cerrada con RSA</p>
+<p class="lbl c" style="--i:5; left:420px; top:352px; width:824px">3. Solo el banco la abre; los datos viajan cifrados con AES</p>
+<div class="node g" style="--i:7; left:0; top:520px; width:1664px; height:100px"><p>En el banco: PAN ilegible (AES y tokenización) y claves guardadas con control dual, fuera de TI</p></div>
+</div>
+<aside>AES es rápido, por eso cifra los datos; RSA resuelve el reparto seguro de la clave. La clave privada RSA nunca sale del servidor. El esquema es un diseño propio que sigue el enfoque híbrido de Awotunde et al. (2024); los requisitos 3.5.1 y 4.2.1 de PCI DSS exigen PAN ilegible y cifrado en tránsito.</aside>
+</section>
+
+<section id="red" data-transition="fade">
+<p class="eyebrow">LA RED</p>
+<h2>15 sucursales, dos centros, túneles cifrados</h2>
+<!-- hubs P 280,0,400,110 (cx480) A 984,0,400,110 (cx1184) ; sucursales y430 h90 w220 en x190,450,710,970,1230 (cx 300,560,820,1080,1340) -->
+<div class="host" style="height:620px">
+<svg class="layer" width="1664" height="620" viewBox="0 0 1664 620" aria-label="Cada sucursal se conecta con túneles IPsec al centro principal y al sitio alterno" style="--d:1000ms">
+<path d="M300 430 L380 114" fill="none" stroke="#710D17" stroke-width="4"/>
+<path d="M560 430 L430 114" fill="none" stroke="#710D17" stroke-width="4"/>
+<path d="M820 430 L480 114" fill="none" stroke="#710D17" stroke-width="4"/>
+<path d="M1080 430 L530 114" fill="none" stroke="#710D17" stroke-width="4"/>
+<path d="M1340 430 L580 114" fill="none" stroke="#710D17" stroke-width="4"/>
+<path d="M300 430 L1084 114" fill="none" stroke="#1F5F6B" stroke-width="3" stroke-dasharray="10 9" opacity="0.55"/>
+<path d="M560 430 L1134 114" fill="none" stroke="#1F5F6B" stroke-width="3" stroke-dasharray="10 9" opacity="0.55"/>
+<path d="M820 430 L1184 114" fill="none" stroke="#1F5F6B" stroke-width="3" stroke-dasharray="10 9" opacity="0.55"/>
+<path d="M1080 430 L1234 114" fill="none" stroke="#1F5F6B" stroke-width="3" stroke-dasharray="10 9" opacity="0.55"/>
+<path d="M1340 430 L1284 114" fill="none" stroke="#1F5F6B" stroke-width="3" stroke-dasharray="10 9" opacity="0.55"/>
+<path d="M684 55 H980" fill="none" stroke="#C8963E" stroke-width="4" stroke-dasharray="4 8"/>
+<circle cx="300" cy="430" r="10" fill="#C8963E"><animateMotion dur="3s" repeatCount="indefinite" path="M0 0 L80 -316"/></circle>
+<circle cx="560" cy="430" r="10" fill="#C8963E"><animateMotion dur="3s" begin="0.6s" repeatCount="indefinite" path="M0 0 L-130 -316"/></circle>
+<circle cx="820" cy="430" r="10" fill="#C8963E"><animateMotion dur="3s" begin="1.2s" repeatCount="indefinite" path="M0 0 L-340 -316"/></circle>
+<circle cx="1080" cy="430" r="10" fill="#C8963E"><animateMotion dur="3s" begin="1.8s" repeatCount="indefinite" path="M0 0 L-550 -316"/></circle>
+<circle cx="1340" cy="430" r="10" fill="#C8963E"><animateMotion dur="3s" begin="2.4s" repeatCount="indefinite" path="M0 0 L-760 -316"/></circle>
+<circle cx="684" cy="55" r="9" fill="#C8963E"><animateMotion dur="2.4s" repeatCount="indefinite" path="M0 0 H296"/></circle>
+</svg>
+<div class="node w" style="--i:1; left:280px; top:0; width:400px; height:110px"><p>Centro de datos principal</p></div>
+<div class="node t" style="--i:2; left:984px; top:0; width:400px; height:110px"><p>Sitio alterno</p></div>
+<div class="node" style="--i:3; left:190px; top:430px; width:220px; height:90px"><p>Sucursal 1</p></div>
+<div class="node" style="--i:4; left:450px; top:430px; width:220px; height:90px"><p>Sucursal 2</p></div>
+<div class="node" style="--i:5; left:710px; top:430px; width:220px; height:90px"><p>Sucursal 3</p></div>
+<div class="node" style="--i:6; left:970px; top:430px; width:220px; height:90px"><p>Sucursal 4</p></div>
+<div class="node" style="--i:7; left:1230px; top:430px; width:220px; height:90px"><p>Sucursal 5</p></div>
+<p class="lbl c" style="--i:8; left:690px; top:6px; width:280px; font-size:24px; color:#9A6B12">réplica cifrada</p>
+<p class="lbl b c" style="--i:9; left:190px; top:550px; width:1260px">… hasta 15 sucursales · dos enlaces de operadores distintos · SD-WAN elige la ruta</p>
+<p class="lbl" style="--i:10; left:0; top:210px; width:250px; font-size:24px; color:#710D17"><b>Túnel IPsec activo</b></p>
+<p class="lbl" style="--i:10; left:1450px; top:210px; width:214px; font-size:24px; color:#1F5F6B"><b>Respaldo</b></p>
+</div>
+<p class="src">Dimensionamiento supuesto por el equipo; sin tránsito directo entre sucursales. Zero Trust: cada acceso se verifica.</p>
+<aside>Topología en estrella con dos centros. Cada sucursal tiene dos enlaces simétricos de operadores distintos y túneles IPsec; la red SD-WAN elige la ruta disponible. No hay tránsito entre sucursales. El diseño se validará en un piloto de dos sucursales.</aside>
+</section>
+
+<section id="datacenter" data-transition="fade">
+<p class="eyebrow">EL CENTRO DE DATOS</p>
+<h2>Si falla la energía o el sitio, el servicio sigue</h2>
+<!-- fila 0,60,280,130 en x 0,346,692,1038,1384 ; etiquetas y 205 ; barra Tier 0,330,1664,80 ; principal 0,470,700,110 ; alterno 964,470,700,110 -->
+<div class="host" style="height:620px">
+<svg class="layer" width="1664" height="620" viewBox="0 0 1664 620" aria-label="Cadena de energía: red pública, transformadores, UPS, generadores y racks; y réplica cifrada al sitio alterno" style="--d:1000ms">
+<defs><marker id="dc1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#710D17" stroke="none"/></marker>
+<marker id="dc2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#1F5F6B" stroke="none"/></marker></defs>
+<path d="M284 125 H342" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#dc1)"/>
+<path d="M630 125 H688" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#dc1)"/>
+<path d="M976 125 H1034" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#dc1)"/>
+<path d="M1322 125 H1380" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#dc1)"/>
+<path d="M704 525 H958" fill="none" stroke="#1F5F6B" stroke-width="4" stroke-dasharray="12 9" marker-end="url(#dc2)"/>
+<circle cx="140" cy="125" r="11" fill="#C8963E"><animateMotion dur="4.5s" repeatCount="indefinite" path="M0 0 H1384"/></circle>
+<circle cx="704" cy="525" r="10" fill="#1F5F6B"><animateMotion dur="2.6s" repeatCount="indefinite" path="M0 0 H246"/></circle>
+</svg>
+<div class="node" style="--i:1; left:0; top:60px; width:280px; height:130px"><p>Red pública</p></div>
+<div class="node" style="--i:2; left:346px; top:60px; width:280px; height:130px"><p>2 transformadores</p></div>
+<div class="node w" style="--i:3; left:692px; top:60px; width:280px; height:130px"><p>UPS<br>baterías</p></div>
+<div class="node w" style="--i:4; left:1038px; top:60px; width:280px; height:130px"><p>3 generadores<br>y transferencia</p></div>
+<div class="node t" style="--i:5; left:1384px; top:60px; width:280px; height:130px"><p>100 racks</p></div>
+<p class="lbl c" style="--i:6; left:346px; top:205px; width:280px; font-size:24px">2 × 2,000 kVA</p>
+<p class="lbl c" style="--i:6; left:692px; top:205px; width:280px; font-size:24px">10 a 15 min</p>
+<p class="lbl c" style="--i:6; left:1038px; top:205px; width:280px; font-size:24px">combustible 24 h</p>
+<p class="lbl c" style="--i:6; left:1384px; top:205px; width:280px; font-size:24px">1,000 kW de TI</p>
+<div class="node g" style="--i:8; left:0; top:310px; width:1664px; height:90px"><p>Nivel Tier III: se da mantenimiento sin detener el servicio · disponibilidad 99.982 %</p></div>
+<div class="node w" style="--i:9; left:0; top:460px; width:700px; height:130px"><p>Centro de datos principal<br>núcleo bancario, datos y tarjetas</p></div>
+<div class="node t" style="--i:10; left:964px; top:460px; width:700px; height:130px"><p>Sitio alterno<br>en otra zona geográfica</p></div>
+<p class="lbl c" style="--i:11; left:704px; top:470px; width:254px; font-size:24px">réplica cifrada</p>
+</div>
+<p class="src">Redundancia N+1. Fuentes: Telecommunications Industry Association (2024); Uptime Institute (s. f.).</p>
+<aside>La cadena eléctrica tiene redundancia N+1: con una unidad fuera de servicio, la carga completa se sostiene. Capacidades corregidas para cumplirlo: transformadores de 2,000 kVA y tres generadores de 1,000 kVA. El sitio alterno recibe una réplica cifrada para continuar si el principal no puede operar. Los 100 racks son un supuesto del equipo.</aside>
+</section>
+
+<section id="usuarios" data-transition="fade">
+<p class="eyebrow">QUIÉN PUEDE HACER QUÉ</p>
+<h2>Nadie aprueba lo que él mismo pide</h2>
+<!-- pasos 0,454,908,1362 (w302) y60 h150 ; quién y225 ; reglas 0,568,1136 (w528) y400 h140 -->
+<div class="host" style="height:600px">
+<svg class="layer" width="1664" height="600" viewBox="0 0 1664 600" aria-label="Flujo de una tarea sensible: solicita, aprueba otra persona, ejecuta y revisa" style="--d:1000ms">
+<defs><marker id="us1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#710D17" stroke="none"/></marker></defs>
+<path d="M306 135 H450" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#us1)"/>
+<path d="M760 135 H904" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#us1)"/>
+<path d="M1214 135 H1358" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#us1)"/>
+<circle cx="151" cy="135" r="11" fill="#C8963E"><animateMotion dur="4.5s" repeatCount="indefinite" path="M0 0 H1362"/></circle>
+</svg>
+<div class="node" style="--i:1; left:0; top:60px; width:302px; height:150px"><p>1. Solicita<br>o registra</p></div>
+<div class="node w" style="--i:2; left:454px; top:60px; width:302px; height:150px"><p>2. Aprueba<br>otra persona</p></div>
+<div class="node" style="--i:3; left:908px; top:60px; width:302px; height:150px"><p>3. Ejecuta<br>o habilita</p></div>
+<div class="node t" style="--i:4; left:1362px; top:60px; width:302px; height:150px"><p>4. Revisa<br>área independiente</p></div>
+<p class="lbl c" style="--i:5; left:0; top:226px; width:302px; font-size:24px">Cajero, ejecutivo o jefatura</p>
+<p class="lbl c" style="--i:5; left:454px; top:226px; width:302px; font-size:24px">Supervisor distinto o aprobador central</p>
+<p class="lbl c" style="--i:5; left:908px; top:226px; width:302px; font-size:24px">La aplicación, con doble verificación</p>
+<p class="lbl c" style="--i:5; left:1362px; top:226px; width:302px; font-size:24px">Seguridad y Control Interno</p>
+<p class="lbl b" style="--i:6; left:0; top:350px; width:1664px">Y además, tres reglas que lo sostienen</p>
+<div class="node g" style="--i:7; left:0; top:410px; width:528px; height:140px"><p>Cuentas personales: sin cuentas compartidas de caja</p></div>
+<div class="node g" style="--i:8; left:568px; top:410px; width:528px; height:140px"><p>Privilegios temporales, con sesión grabada</p></div>
+<div class="node g" style="--i:9; left:1136px; top:410px; width:528px; height:140px"><p>Revisión trimestral de cuentas con privilegios</p></div>
+</div>
+<p class="src">Sin segundo aprobador en la sucursal, la operación espera en una cola central. Base: ISO/IEC 27001 A.5.3 y A.5.15.</p>
+<aside>La segregación de funciones separa la solicitud, la aprobación y la ejecución. Quien solicita o ejecuta no puede aprobar, aunque tenga dos cuentas. Es lo que contiene el riesgo de abuso de privilegios (R-06) y exige el área de seguridad independiente del artículo 20 de la Resolución GRD 793/2022.</aside>
+</section>
+
+<section id="siem" data-transition="fade">
+<p class="eyebrow">DETECTAR</p>
+<h2>De un registro a una alerta en minutos</h2>
+<!-- fuentes 0 (w320) y0,110,220,330 h90 ; SIEM 440,100,280,220 ; triaje 840,150,320,120 ; CSIRT 1280,150,384,120 ; línea de tiempo y500 : x60, 450, 1620 -->
+<div class="host" style="height:640px">
+<svg class="layer" width="1664" height="640" viewBox="0 0 1664 640" aria-label="Los registros llegan al SIEM, pasan a triaje y al CSIRT; en la línea de tiempo, 30 minutos para clasificar y 2 horas para avisar a la CNBS" style="--d:1000ms">
+<defs><marker id="si1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#710D17" stroke="none"/></marker></defs>
+<path d="M324 45 H380 V210 H436" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#si1)"/>
+<path d="M324 155 H380 V210 H436" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#si1)"/>
+<path d="M324 265 H380 V210 H436" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#si1)"/>
+<path d="M324 375 H380 V210 H436" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#si1)"/>
+<path d="M724 210 H836" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#si1)"/>
+<path d="M1164 210 H1276" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#si1)"/>
+<path d="M60 520 H1620" fill="none" stroke="#2B1215" stroke-width="5"/>
+<circle cx="60" cy="520" r="16" fill="#710D17"/>
+<circle cx="450" cy="520" r="16" fill="#1F5F6B"/>
+<circle cx="1620" cy="520" r="16" fill="#710D17"/>
+<circle cx="324" cy="45" r="10" fill="#C8963E"><animateMotion dur="3.2s" repeatCount="indefinite" path="M0 0 H56 V165 H56"/></circle>
+<circle cx="324" cy="265" r="10" fill="#C8963E"><animateMotion dur="3.2s" begin="1s" repeatCount="indefinite" path="M0 0 H56 V-55 H56"/></circle>
+<circle cx="724" cy="210" r="10" fill="#C8963E"><animateMotion dur="2.4s" repeatCount="indefinite" path="M0 0 H112"/></circle>
+<circle cx="1164" cy="210" r="10" fill="#C8963E"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M0 0 H112"/></circle>
+<circle cx="60" cy="520" r="11" fill="#C8963E"><animateMotion dur="6s" repeatCount="indefinite" path="M0 0 H1560"/></circle>
+</svg>
+<div class="node" style="--i:1; left:0; top:0; width:320px; height:90px"><p>Firewalls y SD-WAN</p></div>
+<div class="node" style="--i:1; left:0; top:110px; width:320px; height:90px"><p>Servidores y bases</p></div>
+<div class="node" style="--i:2; left:0; top:220px; width:320px; height:90px"><p>App y banca en línea</p></div>
+<div class="node" style="--i:2; left:0; top:330px; width:320px; height:90px"><p>Señuelos (honeypots)</p></div>
+<div class="node w" style="--i:3; left:440px; top:100px; width:280px; height:220px"><p>SIEM Wazuh<br>reúne y correlaciona</p></div>
+<div class="node" style="--i:4; left:840px; top:150px; width:320px; height:120px"><p>Triaje<br>alertas altas</p></div>
+<div class="node t" style="--i:5; left:1280px; top:150px; width:384px; height:120px"><p>CSIRT<br>contiene y recupera</p></div>
+<p class="lbl b" style="--i:7; left:0; top:556px; width:400px">Alerta confirmada</p>
+<p class="lbl b c" style="--i:8; left:270px; top:446px; width:360px; color:#1F5F6B">30 min: triaje</p>
+<p class="lbl b" style="--i:9; left:1264px; top:556px; width:400px; text-align:right">2 h: aviso a la CNBS</p>
+</div>
+<p class="src">Fuentes: Saputra et al. (2025); Wazuh (s. f.); CNBS (2022), art. 21.</p>
+<aside>Todos los registros llegan a un SIEM Wazuh en el centro de datos principal, con réplica en el sitio alterno. Los señuelos no tienen datos reales: cualquier contacto es una alerta casi sin falsos positivos. El centro de operaciones clasifica las alertas altas en 30 minutos para llegar al aviso de 2 horas que exige la CNBS.</aside>
+</section>
+
+<section id="respuesta" data-transition="fade">
+<p class="eyebrow">RESPONDER</p>
+<h2>Un ciclo de respuesta que se practica</h2>
+<!-- TL 240,10 (w420 h130) ; TR 1004,10 ; BR 1004,340 ; BL 240,340 ; centro 680,165,304,130 ; niveles y500 h100 w528 en x 0,568,1136 -->
+<div class="host" style="height:620px">
+<svg class="layer" width="1664" height="620" viewBox="0 0 1664 620" aria-label="Ciclo de cuatro fases: preparación, detección y análisis, contención y recuperación, lecciones aprendidas" style="--d:1000ms">
+<defs><marker id="re1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#710D17" stroke="none"/></marker></defs>
+<path d="M664 75 H1000" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#re1)"/>
+<path d="M1214 144 V336" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#re1)"/>
+<path d="M1000 405 H668" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#re1)"/>
+<path d="M450 336 V144" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#re1)"/>
+<circle cx="450" cy="75" r="11" fill="#C8963E"><animateMotion dur="8s" repeatCount="indefinite" path="M0 0 H764 V330 H-764 V-330"/></circle>
+</svg>
+<div class="node" style="--i:1; left:240px; top:10px; width:420px; height:130px"><p>1. Preparación<br>SIEM 24/7 y respaldos</p></div>
+<div class="node" style="--i:2; left:1004px; top:10px; width:420px; height:130px"><p>2. Detección y análisis<br>cuatro niveles de severidad</p></div>
+<div class="node w" style="--i:3; left:1004px; top:340px; width:420px; height:130px"><p>3. Contención y recuperación<br>aislar sin apagar</p></div>
+<div class="node" style="--i:4; left:240px; top:340px; width:420px; height:130px"><p>4. Lecciones aprendidas<br>informe y nuevas reglas</p></div>
+<div class="node t" style="--i:6; left:680px; top:165px; width:304px; height:140px"><p>Aviso a la CNBS en 2 horas</p></div>
+<div class="node g" style="--i:7; left:0; top:510px; width:528px; height:100px"><p>Estratégico: Junta y comité de crisis</p></div>
+<div class="node g" style="--i:8; left:568px; top:510px; width:528px; height:100px"><p>Operativo: CISO, SOC y forenses</p></div>
+<div class="node g" style="--i:9; left:1136px; top:510px; width:528px; height:100px"><p>Legal: cumplimiento y avisos</p></div>
+</div>
+<p class="src">Fases de NIST SP 800-61 Rev. 3 (Nelson et al., 2025). Un ejercicio de crisis al año con la Junta Directiva.</p>
+<aside>El ciclo sigue la guía NIST SP 800-61 Rev. 3. En contención se aíslan los segmentos y túneles afectados sin apagar los equipos, para conservar la evidencia en memoria. El CSIRT tiene tres niveles, depende del área de seguridad independiente de TI y notifica a la CNBS en 2 horas, con reporte preliminar en 2 días hábiles y reporte final al cerrar.</aside>
+</section>
+
+<section id="vulnerabilidades" data-transition="fade">
+<p class="eyebrow">CORREGIR</p>
+<h2>Encontrar las fallas antes que el atacante</h2>
+<!-- ciclo en fila: 0,360?  5 nodos w 280 h 130 en x 0,346,692,1038,1384 y 40 ; retorno por debajo y 320 ; frentes y 400 h 150 w 528 -->
+<div class="host" style="height:600px">
+<svg class="layer" width="1664" height="600" viewBox="0 0 1664 600" aria-label="Ciclo continuo: inventario, escaneo, priorización, parche y verificación, que vuelve a empezar" style="--d:1000ms">
+<defs><marker id="vu1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#710D17" stroke="none"/></marker></defs>
+<path d="M284 105 H342" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#vu1)"/>
+<path d="M630 105 H688" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#vu1)"/>
+<path d="M976 105 H1034" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#vu1)"/>
+<path d="M1322 105 H1380" fill="none" stroke="#710D17" stroke-width="4" marker-end="url(#vu1)"/>
+<path d="M1524 174 V250 H140 V174" fill="none" stroke="#1F5F6B" stroke-width="4" stroke-dasharray="12 9" marker-end="url(#vu1)"/>
+<circle cx="140" cy="105" r="11" fill="#C8963E"><animateMotion dur="7s" repeatCount="indefinite" path="M0 0 H1384 V145 H-1384 V-145"/></circle>
+</svg>
+<div class="node" style="--i:1; left:0; top:40px; width:280px; height:130px"><p>Inventario<br>de equipos</p></div>
+<div class="node" style="--i:2; left:346px; top:40px; width:280px; height:130px"><p>Escaneo<br>Nessus u OpenVAS</p></div>
+<div class="node w" style="--i:3; left:692px; top:40px; width:280px; height:130px"><p>Prioridad<br>según gravedad</p></div>
+<div class="node w" style="--i:4; left:1038px; top:40px; width:280px; height:130px"><p>Parche crítico<br>en máximo 1 mes</p></div>
+<div class="node t" style="--i:5; left:1384px; top:40px; width:280px; height:130px"><p>Verificación<br>y registro</p></div>
+<p class="lbl b c" style="--i:6; left:560px; top:262px; width:560px; color:#1F5F6B">y vuelve a empezar</p>
+<p class="lbl b" style="--i:7; left:0; top:336px; width:1664px">Tres frentes, tres herramientas distintas</p>
+<div class="node g" style="--i:8; left:0; top:396px; width:528px; height:160px"><p>Infraestructura<br>escáner de red y servidores</p></div>
+<div class="node g" style="--i:9; left:568px; top:396px; width:528px; height:160px"><p>Banca web<br>guía OWASP de pruebas web</p></div>
+<div class="node g" style="--i:10; left:1136px; top:396px; width:528px; height:160px"><p>App móvil<br>pruebas con OWASP MASTG</p></div>
+</div>
+<p class="src">Fuentes: PCI DSS 6.3.3; Gajula y Vassilakis (2024); Hassan et al. (2022); pruebas de intrusión por terceros (CNBS, 2022, art. 24).</p>
+<aside>Un servidor sin parches es una entrada directa a las bases de datos. PCI DSS exige instalar los parches críticos en un máximo de un mes. La eficacia de los escáneres depende de los recursos de la red, así que se eligen según el entorno. La app móvil es el frente más expuesto: hay malware que abusa de la accesibilidad de Android.</aside>
+</section>
+
+<section id="ruta" data-transition="fade">
+<p class="eyebrow">IMPLEMENTACIÓN</p>
+<h2>18 meses, tres fases</h2>
+<!-- riel y 120 de x0 a 1664 ; hitos en x 0, 556, 1112 ; tarjetas y 200 w 528 h 340 en x 0, 568, 1136 -->
+<div class="host" style="height:600px">
+<svg class="layer" width="1664" height="600" viewBox="0 0 1664 600" aria-label="Línea de tiempo de 18 meses con tres fases: meses 1 a 3, 4 a 8 y 9 a 18" style="--d:600ms">
+<path d="M0 100 H1664" fill="none" stroke="#2B1215" stroke-width="6"/>
+<path d="M0 100 H1664" fill="none" stroke="#710D17" stroke-width="6" stroke-dasharray="1664" stroke-dashoffset="0">
+<animate attributeName="stroke-dashoffset" from="1664" to="0" dur="2.4s" begin="0.4s"/>
+</path>
+<circle cx="24" cy="100" r="22" fill="#710D17"/>
+<circle cx="592" cy="100" r="22" fill="#710D17"/>
+<circle cx="1160" cy="100" r="22" fill="#710D17"/>
+</svg>
+<p class="lbl b" style="--i:1; left:0; top:0; width:520px; font-size:34px">Meses 1 a 3</p>
+<p class="lbl b" style="--i:2; left:568px; top:0; width:520px; font-size:34px">Meses 4 a 8</p>
+<p class="lbl b" style="--i:3; left:1136px; top:0; width:520px; font-size:34px">Meses 9 a 18</p>
+<div class="node w" style="--i:2; left:0; top:170px; width:528px; height:150px"><p>Corto plazo<br>cerrar lo obligatorio</p></div>
+<div class="node w" style="--i:4; left:568px; top:170px; width:528px; height:150px"><p>Mediano plazo<br>proteger datos y red</p></div>
+<div class="node w" style="--i:6; left:1136px; top:170px; width:528px; height:150px"><p>Largo plazo<br>probar y madurar</p></div>
+<div class="node" style="--i:3; left:0; top:340px; width:528px; height:230px"><p>Doble factor y alertas sin enlaces · cuentas personales · CSIRT y políticas · SIEM e inventario</p></div>
+<div class="node" style="--i:5; left:568px; top:340px; width:528px; height:230px"><p>Cifrado y PKI · piloto de red en 2 sucursales · respaldos inmutables · escaneo externo</p></div>
+<div class="node" style="--i:7; left:1136px; top:340px; width:528px; height:230px"><p>Tier III y sitio alterno · red en las 15 sucursales · prueba de penetración externa · criptografía poscuántica en piloto</p></div>
+</div>
+<aside>La hoja de ruta ordena las acciones de los 12 puntos del caso. Primero lo que la CNBS ya exige (doble factor, alertas, aviso en 2 horas), después cifrado y red, y al final las pruebas externas y el piloto poscuántico. Plazos comunes para todas las áreas.</aside>
+</section>
+
+<section id="conclusiones" class="dark" data-transition="fade">
+<p class="eyebrow">CONCLUSIONES</p>
+<h2>Tres ideas para llevarse</h2>
+<div class="host" style="height:640px; margin-top:50px">
+<p class="big in" style="--i:1; position:absolute; left:0; top:0; width:200px; font-size:150px; color:#E8C98A">1</p>
+<p class="in" style="--i:1; position:absolute; left:240px; top:20px; width:1400px; margin:0; font-size:46px; line-height:1.25; font-weight:600; color:#FBEFEA">Ningún control aislado alcanza: el modelo une tecnología, procesos y personas.</p>
+<p class="big in" style="--i:3; position:absolute; left:0; top:210px; width:200px; font-size:150px; color:#E8C98A">2</p>
+<p class="in" style="--i:3; position:absolute; left:240px; top:230px; width:1400px; margin:0; font-size:46px; line-height:1.25; font-weight:600; color:#FBEFEA">Cada uno de los 14 riesgos tiene un control, una norma, un responsable y un plazo.</p>
+<p class="big in" style="--i:5; position:absolute; left:0; top:420px; width:200px; font-size:150px; color:#E8C98A">3</p>
+<p class="in" style="--i:5; position:absolute; left:240px; top:440px; width:1400px; margin:0; font-size:46px; line-height:1.25; font-weight:600; color:#FBEFEA">Las obligaciones de la CNBS quedan dentro del diseño: si falla el control, el banco responde por el 100 %.</p>
+</div>
+<aside>Cierre del modelo: el valor está en la integración y en la trazabilidad entre riesgo, control, norma, responsable y plazo. Limitación a declarar: es un diseño, todavía no probado en operación.</aside>
+</section>
+
+<section id="cierre" class="deep" data-transition="fade">
+<img src="logo.png" alt="Logo UNICAH" style="position:absolute; left:128px; top:96px; width:260px; height:150px; object-fit:contain; background:#F7F2EC; border-radius:16px; padding:16px; box-sizing:border-box">
+<h1 class="in" style="--i:1; position:absolute; left:128px; top:380px; width:1600px; font-size:120px; font-weight:700; color:#FBEFEA; margin:0; line-height:1.05">Preguntas</h1>
+<p class="in" style="--i:2; position:absolute; left:128px; top:560px; width:1500px; margin:0; font-size:38px; color:#F1D9D6; line-height:1.3">Modelo integral de ciberseguridad para BAC</p>
+<p class="in" style="--i:3; position:absolute; left:128px; top:760px; width:1600px; margin:0; font-size:28px; color:#E8C98A; line-height:1.5">Fernando José Barahona · Fernando Medina · Allan Lanza<br>Luis Fabricio Ávila · Eduin Gutiérrez · Jesús Flores</p>
+<aside>Integrantes del Grupo 2. Seguridad Informática IF-360, sección 1101, docente Luis Palma.</aside>
+</section>
+
+
+</div>
+<div id="nav"><b id="p">&#8592;</b><span id="n"></span><b id="s">&#8594;</b></div>
+<script>
+var S=[].slice.call(document.querySelectorAll('#stage>section')),i=0,st=document.getElementById('stage');
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+k+')';st.style.marginLeft=(-960*k)+'px';st.style.marginTop=(-540*k)+'px';st.style.left='50%';st.style.top='50%'}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,k){s.className=k==i?'on':''});document.getElementById('n').textContent=(i+1)+' / '+S.length;location.hash='#'+(i+1)}
+addEventListener('resize',fit);
+addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1)show(i+1);if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1)show(i-1);if(e.key=='Home')show(0);if(e.key=='End')show(S.length-1)});
+document.getElementById('s').onclick=function(){show(i+1)};document.getElementById('p').onclick=function(){show(i-1)};
+fit();show((parseInt(location.hash.slice(1))||1)-1);
+</script></body></html>
