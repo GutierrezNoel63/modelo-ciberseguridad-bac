@@ -104,14 +104,14 @@ section.dark .cap, section.deep .cap { color: #F1D9D6; }
 <p class="eyebrow">EL PROBLEMA</p>
 <h2>El fraude digital ya es parte del día a día</h2>
 <div class="host" style="height:560px; margin-top:40px">
-<div style="position:absolute; left:0; top:40px; width:520px; height:440px; background:#FFFBF7; border-radius:20px; border:3px solid #710D17" class="in" id="n1"></div>
-<p class="big in" style="--i:1; position:absolute; left:40px; top:90px; width:440px; font-size:140px">23.7 %</p>
+<div style="position:absolute; left:0; top:40px; width:520px; height:440px; background:#FFFBF7; border-radius:20px; border:3px solid #710D17" class="in"></div>
+<p class="big in" style="--i:1; position:absolute; left:20px; top:110px; width:480px; font-size:96px; text-align:center">23.7 %</p>
 <p class="cap in" style="--i:1; position:absolute; left:40px; top:270px; width:440px">de las personas con cuenta recibió un intento de fraude en un año</p>
 <div style="position:absolute; left:572px; top:40px; width:520px; height:440px; background:#FFFBF7; border-radius:20px; border:3px solid #710D17" class="in"></div>
-<p class="big in" style="--i:3; position:absolute; left:612px; top:100px; width:440px; font-size:104px">297 → 1,435</p>
-<p class="cap in" style="--i:3; position:absolute; left:612px; top:270px; width:440px">reclamos por phishing en bancos, de 2022 a 2024</p>
+<p class="big in" style="--i:3; position:absolute; left:592px; top:110px; width:480px; font-size:96px; text-align:center">× 5</p>
+<p class="cap in" style="--i:3; position:absolute; left:612px; top:270px; width:440px">más reclamos por phishing en los bancos: de 297 en 2022 a 1,435 en 2024</p>
 <div style="position:absolute; left:1144px; top:40px; width:520px; height:440px; background:#710D17; border-radius:20px" class="in"></div>
-<p class="big in" style="--i:5; position:absolute; left:1184px; top:90px; width:440px; font-size:140px; color:#FBEFEA">USD 6.3 M</p>
+<p class="big in" style="--i:5; position:absolute; left:1164px; top:110px; width:480px; font-size:92px; color:#FBEFEA; text-align:center">USD 6.3 M</p>
 <p class="cap in" style="--i:5; position:absolute; left:1184px; top:270px; width:440px; color:#F1D9D6">cuesta en promedio una filtración de datos en el sector financiero</p>
 </div>
 <p class="src">Fuentes: CNBS e INE (2025); CNBS (2026); IBM (2026).</p>
@@ -514,7 +514,7 @@ section.dark .cap, section.deep .cap { color: #F1D9D6; }
 <script>
 var S=[].slice.call(document.querySelectorAll('#stage>section')),i=0,st=document.getElementById('stage');
 function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+k+')';st.style.marginLeft=(-960*k)+'px';st.style.marginTop=(-540*k)+'px';st.style.left='50%';st.style.top='50%'}
-function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,k){s.className=k==i?'on':''});document.getElementById('n').textContent=(i+1)+' / '+S.length;location.hash='#'+(i+1)}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach(function(s,k){if(k==i)s.classList.add('on');else s.classList.remove('on')});document.getElementById('n').textContent=(i+1)+' / '+S.length;location.hash='#'+(i+1)}
 addEventListener('resize',fit);
 addEventListener('keydown',function(e){if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1)show(i+1);if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1)show(i-1);if(e.key=='Home')show(0);if(e.key=='End')show(S.length-1)});
 document.getElementById('s').onclick=function(){show(i+1)};document.getElementById('p').onclick=function(){show(i-1)};
